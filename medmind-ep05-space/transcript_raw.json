@@ -1,0 +1,1894 @@
+[
+ {
+  "start": 0.0,
+  "end": 2.14,
+  "text": " Someone gets hurt right in front of you.",
+  "words": [
+   {
+    "word": "Someone",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "word": "gets",
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "word": "hurt",
+    "s": 0.58,
+    "e": 0.94
+   },
+   {
+    "word": "right",
+    "s": 0.94,
+    "e": 1.34
+   },
+   {
+    "word": "in",
+    "s": 1.34,
+    "e": 1.56
+   },
+   {
+    "word": "front",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "word": "of",
+    "s": 1.76,
+    "e": 1.94
+   },
+   {
+    "word": "you.",
+    "s": 1.94,
+    "e": 2.14
+   }
+  ]
+ },
+ {
+  "start": 2.52,
+  "end": 3.46,
+  "text": " Would you know what to do?",
+  "words": [
+   {
+    "word": "Would",
+    "s": 2.52,
+    "e": 2.74
+   },
+   {
+    "word": "you",
+    "s": 2.74,
+    "e": 2.88
+   },
+   {
+    "word": "know",
+    "s": 2.88,
+    "e": 3.02
+   },
+   {
+    "word": "what",
+    "s": 3.02,
+    "e": 3.16
+   },
+   {
+    "word": "to",
+    "s": 3.16,
+    "e": 3.3
+   },
+   {
+    "word": "do?",
+    "s": 3.3,
+    "e": 3.46
+   }
+  ]
+ },
+ {
+  "start": 4.02,
+  "end": 4.8,
+  "text": " Let's find out.",
+  "words": [
+   {
+    "word": "Let's",
+    "s": 4.02,
+    "e": 4.36
+   },
+   {
+    "word": "find",
+    "s": 4.36,
+    "e": 4.52
+   },
+   {
+    "word": "out.",
+    "s": 4.52,
+    "e": 4.8
+   }
+  ]
+ },
+ {
+  "start": 5.38,
+  "end": 7.76,
+  "text": " Question one, you just twisted your ankle.",
+  "words": [
+   {
+    "word": "Question",
+    "s": 5.38,
+    "e": 5.6
+   },
+   {
+    "word": "one,",
+    "s": 5.6,
+    "e": 5.94
+   },
+   {
+    "word": "you",
+    "s": 6.42,
+    "e": 6.54
+   },
+   {
+    "word": "just",
+    "s": 6.54,
+    "e": 6.92
+   },
+   {
+    "word": "twisted",
+    "s": 6.92,
+    "e": 7.28
+   },
+   {
+    "word": "your",
+    "s": 7.28,
+    "e": 7.46
+   },
+   {
+    "word": "ankle.",
+    "s": 7.46,
+    "e": 7.76
+   }
+  ]
+ },
+ {
+  "start": 8.34,
+  "end": 9.14,
+  "text": " What should you do first?",
+  "words": [
+   {
+    "word": "What",
+    "s": 8.34,
+    "e": 8.42
+   },
+   {
+    "word": "should",
+    "s": 8.42,
+    "e": 8.58
+   },
+   {
+    "word": "you",
+    "s": 8.58,
+    "e": 8.74
+   },
+   {
+    "word": "do",
+    "s": 8.74,
+    "e": 8.86
+   },
+   {
+    "word": "first?",
+    "s": 8.86,
+    "e": 9.14
+   }
+  ]
+ },
+ {
+  "start": 10.0,
+  "end": 11.14,
+  "text": " A, run it off.",
+  "words": [
+   {
+    "word": "A,",
+    "s": 10.0,
+    "e": 10.14
+   },
+   {
+    "word": "run",
+    "s": 10.6,
+    "e": 10.8
+   },
+   {
+    "word": "it",
+    "s": 10.8,
+    "e": 10.92
+   },
+   {
+    "word": "off.",
+    "s": 10.92,
+    "e": 11.14
+   }
+  ]
+ },
+ {
+  "start": 11.9,
+  "end": 13.18,
+  "text": " B, apply heat.",
+  "words": [
+   {
+    "word": "B,",
+    "s": 11.9,
+    "e": 12.08
+   },
+   {
+    "word": "apply",
+    "s": 12.56,
+    "e": 12.8
+   },
+   {
+    "word": "heat.",
+    "s": 12.8,
+    "e": 13.18
+   }
+  ]
+ },
+ {
+  "start": 13.74,
+  "end": 15.78,
+  "text": " C, rest it and ice it.",
+  "words": [
+   {
+    "word": "C,",
+    "s": 13.74,
+    "e": 14.12
+   },
+   {
+    "word": "rest",
+    "s": 14.62,
+    "e": 14.82
+   },
+   {
+    "word": "it",
+    "s": 14.82,
+    "e": 15.08
+   },
+   {
+    "word": "and",
+    "s": 15.08,
+    "e": 15.26
+   },
+   {
+    "word": "ice",
+    "s": 15.26,
+    "e": 15.54
+   },
+   {
+    "word": "it.",
+    "s": 15.54,
+    "e": 15.78
+   }
+  ]
+ },
+ {
+  "start": 16.26,
+  "end": 18.02,
+  "text": " D, massage it hard.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 16.26,
+    "e": 16.58
+   },
+   {
+    "word": "massage",
+    "s": 16.98,
+    "e": 17.4
+   },
+   {
+    "word": "it",
+    "s": 17.4,
+    "e": 17.64
+   },
+   {
+    "word": "hard.",
+    "s": 17.64,
+    "e": 18.02
+   }
+  ]
+ },
+ {
+  "start": 18.78,
+  "end": 21.42,
+  "text": " The answer is C, rest and ice.",
+  "words": [
+   {
+    "word": "The",
+    "s": 18.78,
+    "e": 18.94
+   },
+   {
+    "word": "answer",
+    "s": 18.94,
+    "e": 19.2
+   },
+   {
+    "word": "is",
+    "s": 19.2,
+    "e": 19.54
+   },
+   {
+    "word": "C,",
+    "s": 19.54,
+    "e": 20.16
+   },
+   {
+    "word": "rest",
+    "s": 20.54,
+    "e": 20.84
+   },
+   {
+    "word": "and",
+    "s": 20.84,
+    "e": 21.1
+   },
+   {
+    "word": "ice.",
+    "s": 21.1,
+    "e": 21.42
+   }
+  ]
+ },
+ {
+  "start": 22.04,
+  "end": 25.3,
+  "text": " Wrap the ice in a cloth and apply it for 15 to 20 minutes.",
+  "words": [
+   {
+    "word": "Wrap",
+    "s": 22.04,
+    "e": 22.28
+   },
+   {
+    "word": "the",
+    "s": 22.28,
+    "e": 22.5
+   },
+   {
+    "word": "ice",
+    "s": 22.5,
+    "e": 22.7
+   },
+   {
+    "word": "in",
+    "s": 22.7,
+    "e": 22.84
+   },
+   {
+    "word": "a",
+    "s": 22.84,
+    "e": 22.9
+   },
+   {
+    "word": "cloth",
+    "s": 22.9,
+    "e": 23.16
+   },
+   {
+    "word": "and",
+    "s": 23.16,
+    "e": 23.42
+   },
+   {
+    "word": "apply",
+    "s": 23.42,
+    "e": 23.7
+   },
+   {
+    "word": "it",
+    "s": 23.7,
+    "e": 23.86
+   },
+   {
+    "word": "for",
+    "s": 23.86,
+    "e": 24.02
+   },
+   {
+    "word": "15",
+    "s": 24.02,
+    "e": 24.56
+   },
+   {
+    "word": "to",
+    "s": 24.56,
+    "e": 24.74
+   },
+   {
+    "word": "20",
+    "s": 24.74,
+    "e": 25.02
+   },
+   {
+    "word": "minutes.",
+    "s": 25.02,
+    "e": 25.3
+   }
+  ]
+ },
+ {
+  "start": 25.78,
+  "end": 27.8,
+  "text": " If you can't put weight on it, get it checked.",
+  "words": [
+   {
+    "word": "If",
+    "s": 25.78,
+    "e": 25.96
+   },
+   {
+    "word": "you",
+    "s": 25.96,
+    "e": 26.04
+   },
+   {
+    "word": "can't",
+    "s": 26.04,
+    "e": 26.32
+   },
+   {
+    "word": "put",
+    "s": 26.32,
+    "e": 26.42
+   },
+   {
+    "word": "weight",
+    "s": 26.42,
+    "e": 26.6
+   },
+   {
+    "word": "on",
+    "s": 26.6,
+    "e": 26.8
+   },
+   {
+    "word": "it,",
+    "s": 26.8,
+    "e": 26.96
+   },
+   {
+    "word": "get",
+    "s": 27.26,
+    "e": 27.4
+   },
+   {
+    "word": "it",
+    "s": 27.4,
+    "e": 27.52
+   },
+   {
+    "word": "checked.",
+    "s": 27.52,
+    "e": 27.8
+   }
+  ]
+ },
+ {
+  "start": 28.4,
+  "end": 31.86,
+  "text": " Question two, a broken bone is sticking out through the skin.",
+  "words": [
+   {
+    "word": "Question",
+    "s": 28.38,
+    "e": 28.66
+   },
+   {
+    "word": "two,",
+    "s": 28.66,
+    "e": 29.06
+   },
+   {
+    "word": "a",
+    "s": 29.24,
+    "e": 29.66
+   },
+   {
+    "word": "broken",
+    "s": 29.66,
+    "e": 29.94
+   },
+   {
+    "word": "bone",
+    "s": 29.94,
+    "e": 30.36
+   },
+   {
+    "word": "is",
+    "s": 30.36,
+    "e": 30.58
+   },
+   {
+    "word": "sticking",
+    "s": 30.58,
+    "e": 30.86
+   },
+   {
+    "word": "out",
+    "s": 30.86,
+    "e": 31.14
+   },
+   {
+    "word": "through",
+    "s": 31.14,
+    "e": 31.32
+   },
+   {
+    "word": "the",
+    "s": 31.32,
+    "e": 31.44
+   },
+   {
+    "word": "skin.",
+    "s": 31.44,
+    "e": 31.86
+   }
+  ]
+ },
+ {
+  "start": 32.36,
+  "end": 33.04,
+  "text": " What should you do?",
+  "words": [
+   {
+    "word": "What",
+    "s": 32.36,
+    "e": 32.5
+   },
+   {
+    "word": "should",
+    "s": 32.5,
+    "e": 32.66
+   },
+   {
+    "word": "you",
+    "s": 32.66,
+    "e": 32.84
+   },
+   {
+    "word": "do?",
+    "s": 32.84,
+    "e": 33.04
+   }
+  ]
+ },
+ {
+  "start": 33.8,
+  "end": 35.14,
+  "text": " A, push it back in.",
+  "words": [
+   {
+    "word": "A,",
+    "s": 33.8,
+    "e": 33.88
+   },
+   {
+    "word": "push",
+    "s": 34.34,
+    "e": 34.54
+   },
+   {
+    "word": "it",
+    "s": 34.54,
+    "e": 34.68
+   },
+   {
+    "word": "back",
+    "s": 34.68,
+    "e": 34.86
+   },
+   {
+    "word": "in.",
+    "s": 34.86,
+    "e": 35.14
+   }
+  ]
+ },
+ {
+  "start": 35.74,
+  "end": 37.74,
+  "text": " B, cover it and call 911.",
+  "words": [
+   {
+    "word": "B,",
+    "s": 35.74,
+    "e": 35.94
+   },
+   {
+    "word": "cover",
+    "s": 36.32,
+    "e": 36.6
+   },
+   {
+    "word": "it",
+    "s": 36.6,
+    "e": 36.84
+   },
+   {
+    "word": "and",
+    "s": 36.84,
+    "e": 37.02
+   },
+   {
+    "word": "call",
+    "s": 37.02,
+    "e": 37.28
+   },
+   {
+    "word": "911.",
+    "s": 37.28,
+    "e": 37.74
+   }
+  ]
+ },
+ {
+  "start": 38.48,
+  "end": 40.0,
+  "text": " C, scrub the wound.",
+  "words": [
+   {
+    "word": "C,",
+    "s": 38.48,
+    "e": 38.88
+   },
+   {
+    "word": "scrub",
+    "s": 39.54,
+    "e": 39.54
+   },
+   {
+    "word": "the",
+    "s": 39.54,
+    "e": 39.76
+   },
+   {
+    "word": "wound.",
+    "s": 39.76,
+    "e": 40.0
+   }
+  ]
+ },
+ {
+  "start": 40.62,
+  "end": 42.14,
+  "text": " D, walk to the car.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 40.62,
+    "e": 40.94
+   },
+   {
+    "word": "walk",
+    "s": 41.4,
+    "e": 41.6
+   },
+   {
+    "word": "to",
+    "s": 41.6,
+    "e": 41.82
+   },
+   {
+    "word": "the",
+    "s": 41.82,
+    "e": 41.9
+   },
+   {
+    "word": "car.",
+    "s": 41.9,
+    "e": 42.14
+   }
+  ]
+ },
+ {
+  "start": 42.82,
+  "end": 45.92,
+  "text": " The answer is B, cover it with a clean cloth",
+  "words": [
+   {
+    "word": "The",
+    "s": 42.82,
+    "e": 43.0
+   },
+   {
+    "word": "answer",
+    "s": 43.0,
+    "e": 43.26
+   },
+   {
+    "word": "is",
+    "s": 43.26,
+    "e": 43.58
+   },
+   {
+    "word": "B,",
+    "s": 43.58,
+    "e": 44.14
+   },
+   {
+    "word": "cover",
+    "s": 44.6,
+    "e": 44.9
+   },
+   {
+    "word": "it",
+    "s": 44.9,
+    "e": 45.06
+   },
+   {
+    "word": "with",
+    "s": 45.06,
+    "e": 45.18
+   },
+   {
+    "word": "a",
+    "s": 45.18,
+    "e": 45.28
+   },
+   {
+    "word": "clean",
+    "s": 45.28,
+    "e": 45.56
+   },
+   {
+    "word": "cloth",
+    "s": 45.56,
+    "e": 45.92
+   }
+  ]
+ },
+ {
+  "start": 45.92,
+  "end": 47.08,
+  "text": " and call 911.",
+  "words": [
+   {
+    "word": "and",
+    "s": 45.92,
+    "e": 46.2
+   },
+   {
+    "word": "call",
+    "s": 46.2,
+    "e": 46.5
+   },
+   {
+    "word": "911.",
+    "s": 46.5,
+    "e": 47.08
+   }
+  ]
+ },
+ {
+  "start": 47.7,
+  "end": 50.02,
+  "text": " Control bleeding with pressure around the bone.",
+  "words": [
+   {
+    "word": "Control",
+    "s": 47.7,
+    "e": 48.14
+   },
+   {
+    "word": "bleeding",
+    "s": 48.14,
+    "e": 48.46
+   },
+   {
+    "word": "with",
+    "s": 48.46,
+    "e": 48.7
+   },
+   {
+    "word": "pressure",
+    "s": 48.7,
+    "e": 49.06
+   },
+   {
+    "word": "around",
+    "s": 49.06,
+    "e": 49.48
+   },
+   {
+    "word": "the",
+    "s": 49.48,
+    "e": 49.76
+   },
+   {
+    "word": "bone.",
+    "s": 49.76,
+    "e": 50.02
+   }
+  ]
+ },
+ {
+  "start": 50.32,
+  "end": 51.24,
+  "text": " Never on it.",
+  "words": [
+   {
+    "word": "Never",
+    "s": 50.32,
+    "e": 50.7
+   },
+   {
+    "word": "on",
+    "s": 50.7,
+    "e": 51.08
+   },
+   {
+    "word": "it.",
+    "s": 51.08,
+    "e": 51.24
+   }
+  ]
+ },
+ {
+  "start": 51.68,
+  "end": 54.5,
+  "text": " Question three, your friend's shoulder looks out of place.",
+  "words": [
+   {
+    "word": "Question",
+    "s": 51.68,
+    "e": 51.94
+   },
+   {
+    "word": "three,",
+    "s": 51.94,
+    "e": 52.34
+   },
+   {
+    "word": "your",
+    "s": 52.84,
+    "e": 52.96
+   },
+   {
+    "word": "friend's",
+    "s": 52.96,
+    "e": 53.38
+   },
+   {
+    "word": "shoulder",
+    "s": 53.38,
+    "e": 53.64
+   },
+   {
+    "word": "looks",
+    "s": 53.64,
+    "e": 53.92
+   },
+   {
+    "word": "out",
+    "s": 53.92,
+    "e": 54.1
+   },
+   {
+    "word": "of",
+    "s": 54.1,
+    "e": 54.22
+   },
+   {
+    "word": "place.",
+    "s": 54.22,
+    "e": 54.5
+   }
+  ]
+ },
+ {
+  "start": 54.98,
+  "end": 55.74,
+  "text": " What should you do?",
+  "words": [
+   {
+    "word": "What",
+    "s": 54.98,
+    "e": 55.22
+   },
+   {
+    "word": "should",
+    "s": 55.22,
+    "e": 55.38
+   },
+   {
+    "word": "you",
+    "s": 55.38,
+    "e": 55.54
+   },
+   {
+    "word": "do?",
+    "s": 55.54,
+    "e": 55.74
+   }
+  ]
+ },
+ {
+  "start": 56.38,
+  "end": 57.76,
+  "text": " A, pop it back in.",
+  "words": [
+   {
+    "word": "A,",
+    "s": 56.28,
+    "e": 56.56
+   },
+   {
+    "word": "pop",
+    "s": 56.94,
+    "e": 57.18
+   },
+   {
+    "word": "it",
+    "s": 57.18,
+    "e": 57.32
+   },
+   {
+    "word": "back",
+    "s": 57.32,
+    "e": 57.52
+   },
+   {
+    "word": "in.",
+    "s": 57.52,
+    "e": 57.76
+   }
+  ]
+ },
+ {
+  "start": 58.32,
+  "end": 59.7,
+  "text": " B, swing the arm.",
+  "words": [
+   {
+    "word": "B,",
+    "s": 58.32,
+    "e": 58.56
+   },
+   {
+    "word": "swing",
+    "s": 58.96,
+    "e": 59.26
+   },
+   {
+    "word": "the",
+    "s": 59.26,
+    "e": 59.48
+   },
+   {
+    "word": "arm.",
+    "s": 59.48,
+    "e": 59.7
+   }
+  ]
+ },
+ {
+  "start": 60.2,
+  "end": 61.58,
+  "text": " C, stretch it.",
+  "words": [
+   {
+    "word": "C,",
+    "s": 60.2,
+    "e": 60.58
+   },
+   {
+    "word": "stretch",
+    "s": 61.02,
+    "e": 61.32
+   },
+   {
+    "word": "it.",
+    "s": 61.32,
+    "e": 61.58
+   }
+  ]
+ },
+ {
+  "start": 62.02,
+  "end": 64.02,
+  "text": " D, support it and get care.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 62.02,
+    "e": 62.36
+   },
+   {
+    "word": "support",
+    "s": 62.7,
+    "e": 63.1
+   },
+   {
+    "word": "it",
+    "s": 63.1,
+    "e": 63.34
+   },
+   {
+    "word": "and",
+    "s": 63.34,
+    "e": 63.54
+   },
+   {
+    "word": "get",
+    "s": 63.54,
+    "e": 63.74
+   },
+   {
+    "word": "care.",
+    "s": 63.74,
+    "e": 64.02
+   }
+  ]
+ },
+ {
+  "start": 64.66,
+  "end": 68.08,
+  "text": " The answer is D, support it and get medical care.",
+  "words": [
+   {
+    "word": "The",
+    "s": 64.66,
+    "e": 64.9
+   },
+   {
+    "word": "answer",
+    "s": 64.9,
+    "e": 65.16
+   },
+   {
+    "word": "is",
+    "s": 65.16,
+    "e": 65.46
+   },
+   {
+    "word": "D,",
+    "s": 65.46,
+    "e": 66.06
+   },
+   {
+    "word": "support",
+    "s": 66.38,
+    "e": 66.74
+   },
+   {
+    "word": "it",
+    "s": 66.74,
+    "e": 67.04
+   },
+   {
+    "word": "and",
+    "s": 67.04,
+    "e": 67.2
+   },
+   {
+    "word": "get",
+    "s": 67.2,
+    "e": 67.42
+   },
+   {
+    "word": "medical",
+    "s": 67.42,
+    "e": 67.76
+   },
+   {
+    "word": "care.",
+    "s": 67.76,
+    "e": 68.08
+   }
+  ]
+ },
+ {
+  "start": 68.56,
+  "end": 70.54,
+  "text": " Forcing it back can cause more damage.",
+  "words": [
+   {
+    "word": "Forcing",
+    "s": 68.56,
+    "e": 68.9
+   },
+   {
+    "word": "it",
+    "s": 68.9,
+    "e": 69.04
+   },
+   {
+    "word": "back",
+    "s": 69.04,
+    "e": 69.3
+   },
+   {
+    "word": "can",
+    "s": 69.3,
+    "e": 69.62
+   },
+   {
+    "word": "cause",
+    "s": 69.62,
+    "e": 69.88
+   },
+   {
+    "word": "more",
+    "s": 69.88,
+    "e": 70.16
+   },
+   {
+    "word": "damage.",
+    "s": 70.16,
+    "e": 70.54
+   }
+  ]
+ },
+ {
+  "start": 71.14,
+  "end": 73.56,
+  "text": " Question four, someone falls from a ladder",
+  "words": [
+   {
+    "word": "Question",
+    "s": 71.14,
+    "e": 71.4
+   },
+   {
+    "word": "four,",
+    "s": 71.4,
+    "e": 71.8
+   },
+   {
+    "word": "someone",
+    "s": 72.26,
+    "e": 72.58
+   },
+   {
+    "word": "falls",
+    "s": 72.58,
+    "e": 72.92
+   },
+   {
+    "word": "from",
+    "s": 72.92,
+    "e": 73.16
+   },
+   {
+    "word": "a",
+    "s": 73.16,
+    "e": 73.32
+   },
+   {
+    "word": "ladder",
+    "s": 73.32,
+    "e": 73.56
+   }
+  ]
+ },
+ {
+  "start": 73.56,
+  "end": 74.56,
+  "text": " and has neck pain.",
+  "words": [
+   {
+    "word": "and",
+    "s": 73.56,
+    "e": 73.8
+   },
+   {
+    "word": "has",
+    "s": 73.8,
+    "e": 73.98
+   },
+   {
+    "word": "neck",
+    "s": 73.98,
+    "e": 74.24
+   },
+   {
+    "word": "pain.",
+    "s": 74.24,
+    "e": 74.56
+   }
+  ]
+ },
+ {
+  "start": 75.0,
+  "end": 75.66,
+  "text": " What should you do?",
+  "words": [
+   {
+    "word": "What",
+    "s": 75.0,
+    "e": 75.18
+   },
+   {
+    "word": "should",
+    "s": 75.18,
+    "e": 75.32
+   },
+   {
+    "word": "you",
+    "s": 75.32,
+    "e": 75.48
+   },
+   {
+    "word": "do?",
+    "s": 75.48,
+    "e": 75.66
+   }
+  ]
+ },
+ {
+  "start": 76.3,
+  "end": 78.52,
+  "text": " A, keep them still and call 911.",
+  "words": [
+   {
+    "word": "A,",
+    "s": 76.3,
+    "e": 76.56
+   },
+   {
+    "word": "keep",
+    "s": 76.92,
+    "e": 77.06
+   },
+   {
+    "word": "them",
+    "s": 77.06,
+    "e": 77.26
+   },
+   {
+    "word": "still",
+    "s": 77.26,
+    "e": 77.6
+   },
+   {
+    "word": "and",
+    "s": 77.6,
+    "e": 77.88
+   },
+   {
+    "word": "call",
+    "s": 77.88,
+    "e": 78.12
+   },
+   {
+    "word": "911.",
+    "s": 78.12,
+    "e": 78.52
+   }
+  ]
+ },
+ {
+  "start": 79.28,
+  "end": 80.5,
+  "text": " D, set them up.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 79.28,
+    "e": 79.6
+   },
+   {
+    "word": "set",
+    "s": 80.08,
+    "e": 80.16
+   },
+   {
+    "word": "them",
+    "s": 80.16,
+    "e": 80.36
+   },
+   {
+    "word": "up.",
+    "s": 80.36,
+    "e": 80.5
+   }
+  ]
+ },
+ {
+  "start": 81.04,
+  "end": 82.8,
+  "text": " C, turn their head to check.",
+  "words": [
+   {
+    "word": "C,",
+    "s": 81.04,
+    "e": 81.42
+   },
+   {
+    "word": "turn",
+    "s": 81.86,
+    "e": 82.0
+   },
+   {
+    "word": "their",
+    "s": 82.0,
+    "e": 82.18
+   },
+   {
+    "word": "head",
+    "s": 82.18,
+    "e": 82.4
+   },
+   {
+    "word": "to",
+    "s": 82.4,
+    "e": 82.56
+   },
+   {
+    "word": "check.",
+    "s": 82.56,
+    "e": 82.8
+   }
+  ]
+ },
+ {
+  "start": 83.38,
+  "end": 84.72,
+  "text": " D, give them water.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 83.38,
+    "e": 83.76
+   },
+   {
+    "word": "give",
+    "s": 84.14,
+    "e": 84.28
+   },
+   {
+    "word": "them",
+    "s": 84.28,
+    "e": 84.44
+   },
+   {
+    "word": "water.",
+    "s": 84.44,
+    "e": 84.72
+   }
+  ]
+ },
+ {
+  "start": 85.52,
+  "end": 88.9,
+  "text": " The answer is A, keep them still and call 911.",
+  "words": [
+   {
+    "word": "The",
+    "s": 85.3,
+    "e": 85.6
+   },
+   {
+    "word": "answer",
+    "s": 85.6,
+    "e": 85.88
+   },
+   {
+    "word": "is",
+    "s": 85.88,
+    "e": 86.2
+   },
+   {
+    "word": "A,",
+    "s": 86.2,
+    "e": 86.72
+   },
+   {
+    "word": "keep",
+    "s": 87.08,
+    "e": 87.26
+   },
+   {
+    "word": "them",
+    "s": 87.26,
+    "e": 87.46
+   },
+   {
+    "word": "still",
+    "s": 87.46,
+    "e": 87.82
+   },
+   {
+    "word": "and",
+    "s": 87.82,
+    "e": 88.1
+   },
+   {
+    "word": "call",
+    "s": 88.1,
+    "e": 88.4
+   },
+   {
+    "word": "911.",
+    "s": 88.4,
+    "e": 88.9
+   }
+  ]
+ },
+ {
+  "start": 89.52,
+  "end": 91.82,
+  "text": " Only move them if they're in immediate danger.",
+  "words": [
+   {
+    "word": "Only",
+    "s": 89.52,
+    "e": 89.98
+   },
+   {
+    "word": "move",
+    "s": 89.98,
+    "e": 90.24
+   },
+   {
+    "word": "them",
+    "s": 90.24,
+    "e": 90.4
+   },
+   {
+    "word": "if",
+    "s": 90.4,
+    "e": 90.6
+   },
+   {
+    "word": "they're",
+    "s": 90.6,
+    "e": 90.8
+   },
+   {
+    "word": "in",
+    "s": 90.8,
+    "e": 90.88
+   },
+   {
+    "word": "immediate",
+    "s": 90.88,
+    "e": 91.34
+   },
+   {
+    "word": "danger.",
+    "s": 91.34,
+    "e": 91.82
+   }
+  ]
+ },
+ {
+  "start": 92.4,
+  "end": 95.06,
+  "text": " Question five, you have a new cast on your arm.",
+  "words": [
+   {
+    "word": "Question",
+    "s": 92.4,
+    "e": 92.68
+   },
+   {
+    "word": "five,",
+    "s": 92.68,
+    "e": 93.08
+   },
+   {
+    "word": "you",
+    "s": 93.6,
+    "e": 93.72
+   },
+   {
+    "word": "have",
+    "s": 93.72,
+    "e": 93.88
+   },
+   {
+    "word": "a",
+    "s": 93.88,
+    "e": 93.96
+   },
+   {
+    "word": "new",
+    "s": 93.96,
+    "e": 94.1
+   },
+   {
+    "word": "cast",
+    "s": 94.1,
+    "e": 94.42
+   },
+   {
+    "word": "on",
+    "s": 94.42,
+    "e": 94.66
+   },
+   {
+    "word": "your",
+    "s": 94.66,
+    "e": 94.78
+   },
+   {
+    "word": "arm.",
+    "s": 94.78,
+    "e": 95.06
+   }
+  ]
+ },
+ {
+  "start": 95.52,
+  "end": 96.72,
+  "text": " Which sign is an emergency?",
+  "words": [
+   {
+    "word": "Which",
+    "s": 95.52,
+    "e": 95.68
+   },
+   {
+    "word": "sign",
+    "s": 95.68,
+    "e": 96.02
+   },
+   {
+    "word": "is",
+    "s": 96.02,
+    "e": 96.26
+   },
+   {
+    "word": "an",
+    "s": 96.26,
+    "e": 96.38
+   },
+   {
+    "word": "emergency?",
+    "s": 96.38,
+    "e": 96.72
+   }
+  ]
+ },
+ {
+  "start": 97.7,
+  "end": 98.96,
+  "text": " A, mild itching.",
+  "words": [
+   {
+    "word": "A,",
+    "s": 97.7,
+    "e": 97.88
+   },
+   {
+    "word": "mild",
+    "s": 98.26,
+    "e": 98.6
+   },
+   {
+    "word": "itching.",
+    "s": 98.6,
+    "e": 98.96
+   }
+  ]
+ },
+ {
+  "start": 99.6,
+  "end": 101.5,
+  "text": " B, a slight ache that eases.",
+  "words": [
+   {
+    "word": "B,",
+    "s": 99.6,
+    "e": 99.88
+   },
+   {
+    "word": "a",
+    "s": 100.28,
+    "e": 100.38
+   },
+   {
+    "word": "slight",
+    "s": 100.38,
+    "e": 100.58
+   },
+   {
+    "word": "ache",
+    "s": 100.58,
+    "e": 100.92
+   },
+   {
+    "word": "that",
+    "s": 100.92,
+    "e": 101.14
+   },
+   {
+    "word": "eases.",
+    "s": 101.14,
+    "e": 101.5
+   }
+  ]
+ },
+ {
+  "start": 102.08,
+  "end": 104.08,
+  "text": " C, numb or blue fingers.",
+  "words": [
+   {
+    "word": "C,",
+    "s": 102.08,
+    "e": 102.52
+   },
+   {
+    "word": "numb",
+    "s": 102.94,
+    "e": 103.2
+   },
+   {
+    "word": "or",
+    "s": 103.2,
+    "e": 103.5
+   },
+   {
+    "word": "blue",
+    "s": 103.5,
+    "e": 103.74
+   },
+   {
+    "word": "fingers.",
+    "s": 103.74,
+    "e": 104.08
+   }
+  ]
+ },
+ {
+  "start": 104.84,
+  "end": 106.22,
+  "text": " D, a dry cast.",
+  "words": [
+   {
+    "word": "D,",
+    "s": 104.84,
+    "e": 105.18
+   },
+   {
+    "word": "a",
+    "s": 105.62,
+    "e": 105.7
+   },
+   {
+    "word": "dry",
+    "s": 105.7,
+    "e": 105.94
+   },
+   {
+    "word": "cast.",
+    "s": 105.94,
+    "e": 106.22
+   }
+  ]
+ },
+ {
+  "start": 106.9,
+  "end": 109.9,
+  "text": " The answer is C, numb or blue fingers",
+  "words": [
+   {
+    "word": "The",
+    "s": 106.9,
+    "e": 107.1
+   },
+   {
+    "word": "answer",
+    "s": 107.1,
+    "e": 107.36
+   },
+   {
+    "word": "is",
+    "s": 107.36,
+    "e": 107.66
+   },
+   {
+    "word": "C,",
+    "s": 107.66,
+    "e": 108.3
+   },
+   {
+    "word": "numb",
+    "s": 108.72,
+    "e": 109.06
+   },
+   {
+    "word": "or",
+    "s": 109.06,
+    "e": 109.24
+   },
+   {
+    "word": "blue",
+    "s": 109.24,
+    "e": 109.46
+   },
+   {
+    "word": "fingers",
+    "s": 109.46,
+    "e": 109.9
+   }
+  ]
+ },
+ {
+  "start": 109.9,
+  "end": 112.16,
+  "text": " can mean poor blood flow or nerve pressure.",
+  "words": [
+   {
+    "word": "can",
+    "s": 109.9,
+    "e": 110.16
+   },
+   {
+    "word": "mean",
+    "s": 110.16,
+    "e": 110.32
+   },
+   {
+    "word": "poor",
+    "s": 110.32,
+    "e": 110.66
+   },
+   {
+    "word": "blood",
+    "s": 110.66,
+    "e": 110.92
+   },
+   {
+    "word": "flow",
+    "s": 110.92,
+    "e": 111.24
+   },
+   {
+    "word": "or",
+    "s": 111.24,
+    "e": 111.46
+   },
+   {
+    "word": "nerve",
+    "s": 111.46,
+    "e": 111.74
+   },
+   {
+    "word": "pressure.",
+    "s": 111.74,
+    "e": 112.16
+   }
+  ]
+ },
+ {
+  "start": 112.16,
+  "end": 114.42,
+  "text": " Get emergency care right away.",
+  "words": [
+   {
+    "word": "Get",
+    "s": 112.16,
+    "e": 112.74
+   },
+   {
+    "word": "emergency",
+    "s": 112.74,
+    "e": 113.28
+   },
+   {
+    "word": "care",
+    "s": 113.28,
+    "e": 113.72
+   },
+   {
+    "word": "right",
+    "s": 113.72,
+    "e": 114.08
+   },
+   {
+    "word": "away.",
+    "s": 114.08,
+    "e": 114.42
+   }
+  ]
+ },
+ {
+  "start": 115.08,
+  "end": 116.08,
+  "text": " How many did you get right?",
+  "words": [
+   {
+    "word": "How",
+    "s": 115.08,
+    "e": 115.26
+   },
+   {
+    "word": "many",
+    "s": 115.26,
+    "e": 115.42
+   },
+   {
+    "word": "did",
+    "s": 115.42,
+    "e": 115.62
+   },
+   {
+    "word": "you",
+    "s": 115.62,
+    "e": 115.72
+   },
+   {
+    "word": "get",
+    "s": 115.72,
+    "e": 115.88
+   },
+   {
+    "word": "right?",
+    "s": 115.88,
+    "e": 116.08
+   }
+  ]
+ },
+ {
+  "start": 116.5,
+  "end": 118.62,
+  "text": " Comment your score and follow MedMind Daily",
+  "words": [
+   {
+    "word": "Comment",
+    "s": 116.5,
+    "e": 116.8
+   },
+   {
+    "word": "your",
+    "s": 116.8,
+    "e": 117.0
+   },
+   {
+    "word": "score",
+    "s": 117.0,
+    "e": 117.28
+   },
+   {
+    "word": "and",
+    "s": 117.28,
+    "e": 117.58
+   },
+   {
+    "word": "follow",
+    "s": 117.58,
+    "e": 117.84
+   },
+   {
+    "word": "MedMind",
+    "s": 117.84,
+    "e": 118.38
+   },
+   {
+    "word": "Daily",
+    "s": 118.38,
+    "e": 118.62
+   }
+  ]
+ },
+ {
+  "start": 118.62,
+  "end": 119.52,
+  "text": " for more quizzes.",
+  "words": [
+   {
+    "word": "for",
+    "s": 118.62,
+    "e": 118.98
+   },
+   {
+    "word": "more",
+    "s": 118.98,
+    "e": 119.22
+   },
+   {
+    "word": "quizzes.",
+    "s": 119.22,
+    "e": 119.52
+   }
+  ]
+ }
+]
