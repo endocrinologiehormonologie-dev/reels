@@ -4,7 +4,8 @@ Facebook Reel (9:16, 1080×1920, 30 fps, H.264 + AAC, 5:37.5).
 
 ## Deliverable
 
-- **`medmind_ep03.mp4`** — the final rendered video, Facebook Reels-ready.
+- **`MedMind_Daily_Episode_03_FINAL_FIXED.mp4`** — final corrected video (one-synchronized-subtitle-at-a-time system, all caption overlaps removed).
+- `medmind_ep03.mp4` — previous revision (kept for reference).
 
 ## Editable project
 

@@ -188,6 +188,111 @@ QS = [
 
 BOUNDS = [21.92, 69.46, 118.14, 165.22, 213.50, 272.70, 319.80]
 
+# ================= SUBTITLE SYSTEM =================
+# One caption at a time, synced to word-level timestamps.
+# Question scenes: caption band centered at y=912 (over the clinical image,
+# clear of the question panel 1012+, answer cards 1246+ and chips).
+# Intro: y=420 for the brand line, y=1400 for the closing line (both empty
+# areas); the hook lines 4.3-17.2 are already shown as synchronized on-screen
+# titles, so no duplicate captions are displayed for them.
+_tr = json.load(open("transcript.json"))
+_TF_ORIG = [50.58, 93.96, 136.30, 181.76, 233.14, 281.90]
+def _shift_t(t):
+    return t + 4.0 * sum(1 for e in _TF_ORIG if e < t)
+
+F_CAP = font_inter(42, "SemiBold")
+_CAP_LH = 52
+_dq0 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+
+def _cap_wrap(text, maxw=900):
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        tt = (cur + " " + w_).strip()
+        if _dq0.textlength(tt, font=F_CAP) <= maxw:
+            cur = tt
+        else:
+            if cur:
+                lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+def _cap_sprite(text):
+    lines = _cap_wrap(text)
+    wmax = max(int(_dq0.textlength(l, font=F_CAP)) for l in lines)
+    pad_x, pad_y = 32, 18
+    bw = wmax + pad_x * 2
+    bh = len(lines) * _CAP_LH + pad_y * 2
+    im = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, bw - 1, bh - 1], radius=20, fill=(5, 12, 22, 172))
+    ty = pad_y
+    for l in lines:
+        lw = d.textlength(l, font=F_CAP)
+        d.text(((bw - lw) / 2, ty), l, font=F_CAP, fill=(255, 255, 255))
+        ty += _CAP_LH
+    return im
+
+CUES = []  # (start, end, sprite, y_center)
+def _add_cue(ws, y):
+    if not ws:
+        return
+    s = ws[0]["s"]
+    e = ws[-1]["e"]
+    text = "".join(w["w"] for w in ws).strip()
+    CUES.append((_shift_t(s), _shift_t(e) + 0.18, _cap_sprite(text), y))
+
+for _seg in _tr:
+    _st = _seg["start"]
+    _words = _seg["words"]
+    if _st < 22.0:  # intro
+        if _st < 4.0:
+            _add_cue(_words, 420)
+        elif _st > 17.0:
+            _add_cue(_words, 1400)
+        continue  # hook lines already shown as on-screen titles
+    if _st >= 296.0:  # outro: synchronized on-screen text serves as captions
+        continue
+    if _seg["text"].strip().lower().startswith("think fast"):
+        continue  # countdown window: numerals only
+    _cur = []
+    for _w in _words:
+        _trial = _cur + [_w]
+        _txt = "".join(t["w"] for t in _trial).strip()
+        if _cur and (len(_cap_wrap(_txt)) > 2 or len(_trial) > 9):
+            _add_cue(_cur, 912)
+            _cur = [_w]
+        else:
+            _cur = _trial
+        if _w["w"].rstrip().endswith((".", "?", "!")):
+            _add_cue(_cur, 912)
+            _cur = []
+    _add_cue(_cur, 912)
+CUES.sort(key=lambda c: c[0])
+for _a, _b in zip(CUES, CUES[1:]):
+    if _a[1] > _b[0] - 0.02:
+        _a = (_a[0], max(_a[0] + 0.3, _b[0] - 0.02), _a[2], _a[3])
+        CUES[CUES.index(_a)] if False else None
+_CUES_FIXED = []
+for _i, _c in enumerate(CUES):
+    _end = _c[1]
+    if _i + 1 < len(CUES) and _end > CUES[_i + 1][0] - 0.02:
+        _end = max(_c[0] + 0.3, CUES[_i + 1][0] - 0.02)
+    _CUES_FIXED.append((_c[0], _end, _c[2], _c[3]))
+CUES = _CUES_FIXED
+
+def draw_subtitle(base, t):
+    for (s, e, spr, y) in CUES:
+        if s <= t <= e:
+            a = min(1.0, (t - s) / 0.15, (e - t) / 0.15)
+            if a > 0:
+                paste_fade(base, spr, (540 - spr.width // 2, int(y - spr.height / 2)), a)
+            break
+        if s > t:
+            break
+# ================= END SUBTITLES =================
+
 def ease_out(t): t = min(max(t,0),1); return 1 - (1-t)**3
 def overshoot(t):
     t = min(max(t,0),1)
@@ -531,6 +636,7 @@ def render_question(sc, t, hint_end=False):
                     x1 = sc.chips[j+1][1] - 2
                     d2.line([(x0+2, ymid), (x1-8, ymid)], fill=(73,217,207,int(200*ca2)), width=3)
                     d2.polygon([(x1-10, ymid-7),(x1-10, ymid+7),(x1-1, ymid)], fill=(73,217,207,int(230*ca2)))
+    draw_subtitle(base, t)
     return base
 
 _sweeps = {}
@@ -661,6 +767,7 @@ def render_intro(t):
     a3 = ease_out((t-13.04)/0.5)
     if a3 > 0:
         paste_fade(base, RULE, (540-RULE.width//2, 1200-RULE.height//2), a3)
+    draw_subtitle(base, t)
     # watermark
     base.paste(WM, wm_pos, WM)
     return base
@@ -817,7 +924,7 @@ def main():
            "-i", "final_mix.wav",
            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
-           "-shortest", "medmind_ep03.mp4"]
+           "-shortest", "MedMind_Daily_Episode_03_FINAL_FIXED.mp4"]
     proc = None
     import subprocess
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
