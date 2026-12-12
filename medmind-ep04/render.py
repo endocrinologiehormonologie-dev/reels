@@ -24,11 +24,12 @@ def F(name, sz):
     return ImageFont.truetype(FDIR + f"Poppins-{name}.ttf", sz)
 
 F_Q     = F("Bold", 42)
-F_OPT   = F("SemiBold", 32)
+F_OPT   = F("SemiBold", 34)
 F_PROG  = F("Bold", 30)
-F_LET   = F("Bold", 29)
+F_LET   = F("Bold", 31)
 F_EXPL  = F("Medium", 29)
 F_COUNT = F("ExtraBold", 150)
+F_CDBIG = F("ExtraBold", 230)
 F_INTRO = F("ExtraBold", 92)
 F_CHIP  = F("SemiBold", 30)
 F_OUT1  = F("Bold", 52)
@@ -243,14 +244,14 @@ QDATA = [
 Y_PILL   = 272
 PILL_H   = 46
 Y_QCARD  = 330
-QCARD_H  = 206
-Y_ILLU   = 550
-ILLU_H   = 390
-Y_OPT    = 954
-OPT_H    = 72
-OPT_GAP  = 11
-Y_EXPL   = 1252
-EXPL_H   = 92
+QCARD_H  = 196
+Y_ILLU   = 538
+ILLU_H   = 340
+Y_OPT    = 892
+OPT_H    = 80
+OPT_GAP  = 12
+Y_EXPL   = 1264
+EXPL_H   = 80
 
 # ---------------- sprite pre-render ----------------
 def build_pill(prog):
@@ -281,21 +282,21 @@ def build_illu(path):
     return spr
 
 def build_option_card(text, icon_path, correct=False):
-    spr, m = card_sprite(CW, OPT_H, 24, fill=TEAL if correct else WHITE)
+    spr, m = card_sprite(CW, OPT_H, 26, fill=TEAL if correct else WHITE)
     d = ImageDraw.Draw(spr)
-    bx = m + 14
-    by = m + (OPT_H - 44) / 2
+    bx = m + 16
+    by = m + (OPT_H - 48) / 2
     if correct:
-        d.ellipse([bx, by, bx + 44, by + 44], fill=WHITE)
-        d.text((bx + 15, by + 4), text[0], font=F_LET, fill=TEAL)
+        d.ellipse([bx, by, bx + 48, by + 48], fill=WHITE)
+        d.text((bx + 16, by + 5), text[0], font=F_LET, fill=TEAL)
         txt_col = WHITE
     else:
-        d.ellipse([bx, by, bx + 44, by + 44], fill=NAVY)
-        d.text((bx + 15, by + 4), text[0], font=F_LET, fill=WHITE)
+        d.ellipse([bx, by, bx + 48, by + 48], fill=NAVY)
+        d.text((bx + 16, by + 5), text[0], font=F_LET, fill=WHITE)
         txt_col = NAVY
-    d.text((bx + 68, m + (OPT_H - F_OPT.size * 1.25) / 2), text, font=F_OPT, fill=txt_col)
+    d.text((bx + 74, m + (OPT_H - F_OPT.size * 1.25) / 2), text, font=F_OPT, fill=txt_col)
     ic = Image.open(icon_path).convert("RGBA")
-    ih = 50
+    ih = 56
     iw = int(ic.width * ih / ic.height)
     ic = ic.resize((iw, ih), Image.LANCZOS)
     if correct:
@@ -338,22 +339,33 @@ def draw_countdown(frame, t, cd_start):
     num = 3 - int(lt)
     frac = lt - int(lt)
     cx, cy = W // 2, Y_ILLU + ILLU_H // 2
-    R = 150
-    circ = Image.new("RGBA", (2 * R + 120, 2 * R + 120), (0, 0, 0, 0))
-    d = ImageDraw.Draw(circ)
-    cc = R + 60
-    pop = out_back(clamp(frac / 0.22))
-    d.ellipse([cc - R, cc - R, cc + R, cc + R], fill=WHITE + (238,))
-    d.ellipse([cc - R, cc - R, cc + R, cc + R], outline=TEAL + (70,), width=6)
-    a0 = -90
+    R = 205
+    S = 2 * R + 140
+    spr = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    cc = S // 2
+    # soft radial haze: keeps the video visible behind the number
+    haze = Image.new("L", (S, S), 0)
+    dh = ImageDraw.Draw(haze)
+    for i in range(R + 60, 0, -4):
+        a_ = int(120 * (1 - i / (R + 60)) ** 1.6)
+        dh.ellipse([cc - i, cc - i, cc + i, cc + i], fill=a_)
+    white = Image.new("RGBA", (S, S), WHITE)
+    spr.paste(white, (0, 0), haze)
+    d = ImageDraw.Draw(spr)
+    # ring track + sweeping teal arc
+    d.ellipse([cc - R, cc - R, cc + R, cc + R], outline=WHITE + (200,), width=8)
     a1 = -90 + 360 * frac
-    d.arc([cc - R + 16, cc - R + 16, cc + R - 16, cc + R - 16], a0, a1, fill=TEAL + (235,), width=14)
-    fnt = F_COUNT
+    d.arc([cc - R + 10, cc - R + 10, cc + R - 10, cc + R - 10], -90, a1, fill=TEAL + (245,), width=18)
+    # big floating number with white stroke for legibility
     d0 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    fnt = F_CDBIG
     tw = d0.textlength(str(num), font=fnt)
-    d.text((cc - tw / 2, cc - fnt.size * 0.62), str(num), font=fnt, fill=NAVY)
-    scale = 0.8 + 0.2 * pop
-    paste(frame, circ, (cx, cy), alpha=1.0, scale=scale)
+    tx, ty = cc - tw / 2, cc - fnt.size * 0.64
+    d.text((tx, ty), str(num), font=fnt, fill=NAVY, stroke_width=12, stroke_fill=WHITE + (255,))
+    pop = out_back(clamp(frac / 0.22))
+    scale = 0.86 + 0.14 * pop
+    fade = 1.0 - out_cubic(clamp((lt - 2.72) / 0.28))
+    paste(frame, spr, (cx, cy), alpha=fade, scale=scale)
 
 # ---------------- scene renderers ----------------
 def scene_alpha(t, s, e, fin=0.35, fout=0.35):
