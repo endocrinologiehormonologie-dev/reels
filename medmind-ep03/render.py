@@ -217,53 +217,65 @@ class QScene:
         # main image source
         img = Image.open(A+q["img"]).convert("RGB").resize((960, 720), Image.LANCZOS)
         self.img_src = img
-        self.img_box = (90, 372, 990, 1047)
+        self.img_box = (120, 368, 960, 998)
         # glow frame (static)
         fr = Image.new("RGBA", (W, H), (0,0,0,0))
         df = ImageDraw.Draw(fr)
-        df.rounded_rectangle([86, 368, 994, 1051], radius=28, outline=AQUA+(160,), width=3)
-        df.rounded_rectangle([80, 362, 1000, 1057], radius=32, outline=(73,217,207,60), width=8)
+        df.rounded_rectangle([116, 364, 964, 1002], radius=28, outline=AQUA+(160,), width=3)
+        df.rounded_rectangle([110, 358, 970, 1008], radius=32, outline=(73,217,207,60), width=8)
         self.frame = fr.filter(ImageFilter.GaussianBlur(1.2))
-        # question panel sprite
+        # question panel sprite (auto-fit so it never reaches the answer cards)
         d0 = ImageDraw.Draw(Image.new("RGB",(8,8)))
-        lines = wrap_text(q["qtext"], F_Q, W-200, d0)
-        qh = len(lines)*(F_Q.size+12) + 44
-        self.qpanel_pos = (60, 1064)
+        qpanel_y = 1012
+        for fsz in (33, 30, 27, 24):
+            fq = font_inter(fsz, "Medium")
+            lines = wrap_text(q["qtext"], fq, 860, d0)
+            qh = len(lines)*(fsz+12) + 40
+            if len(lines) <= 4 and qh <= 214:
+                break
+        self.qpanel_pos = (60, qpanel_y)
         qp = Image.new("RGBA", (W-120, qh), (0,0,0,0))
         dq = ImageDraw.Draw(qp)
         dq.rounded_rectangle([0, 0, W-121, qh-1], radius=22, fill=(16,45,74,215), outline=(73,217,207,90), width=2)
-        y = 22
+        y = 20
         for l in lines:
-            lw = dq.textlength(l, font=F_Q)
-            dq.text(((W-120-lw)/2, y), l, font=F_Q, fill=ICE)
-            y += F_Q.size + 12
+            lw = dq.textlength(l, font=fq)
+            dq.text(((W-120-lw)/2, y), l, font=fq, fill=ICE)
+            y += fsz + 12
         self.qpanel = qp
-        self.qpanel_y2 = 1064 + qh
+        self.qpanel_y2 = qpanel_y + qh
         # answer cards
         self.cards = []
-        cw, ch = 494, 148
-        positions = [(40, 1236), (546, 1236), (40, 1392), (546, 1392)]
+        cw, ch = 494, 136
+        positions = [(40, 1246), (546, 1246), (40, 1390), (546, 1390)]
         self.card_pos = positions
+        self.card_h = ch
         for i, (letter, text, ts) in enumerate(q["opts"]):
             norm = self._card(letter, text, q["icons"][i], cw, ch, state="norm")
             dim = self._card(letter, text, q["icons"][i], cw, ch, state="dim")
             grn = self._card(letter, text, q["icons"][i], cw, ch, state="green")
             self.cards.append(dict(norm=norm, dim=dim, green=grn, ts=ts, pos=positions[i], letter=letter))
-        # explanation panel
-        lines = wrap_text(q["expl"], F_EXPL, W-220, d0)
-        eh = len(lines)*(F_EXPL.size+13) + 46
+        # explanation panel (auto-fit, same slot as question panel)
+        epanel_y = 1012
+        for fsz in (30, 27, 24):
+            fe = font_inter(fsz, "Regular")
+            lines = wrap_text(q["expl"], fe, 860, d0)
+            eh = len(lines)*(fsz+13) + 42
+            if len(lines) <= 4 and eh <= 214:
+                break
         ep = Image.new("RGBA", (W-120, eh), (0,0,0,0))
         de = ImageDraw.Draw(ep)
         de.rounded_rectangle([0, 0, W-121, eh-1], radius=22, fill=(12, 38, 60, 235), outline=(73,217,207,140), width=2)
         de.rounded_rectangle([0, 0, 8, eh-1], radius=4, fill=AQUA+(220,))
-        y = 22
+        y = 21
         for l in lines:
-            de.text((44, y), l, font=F_EXPL, fill=(222, 234, 246))
-            y += F_EXPL.size + 13
+            de.text((44, y), l, font=fe, fill=(222, 234, 246))
+            y += fsz + 13
         self.expl = ep
-        self.expl_pos = (60, 1064)
-        # chips
+        self.expl_pos = (60, epanel_y)
+        # chips (placed dynamically below the explanation panel)
         self.chips = []
+        chip_y = max(1246, epanel_y + eh + 16)
         n_ = len(q["chips"])
         total_w = W - 160
         gap = 26
@@ -275,7 +287,8 @@ class QScene:
             dc.rounded_rectangle([0,0,int(cw_)-1,65], radius=16, fill=(22,125,145,180), outline=(73,217,207,160), width=2)
             chip.paste(spr, (int((cw_-spr.width)/2), int((66-spr.height)/2)), spr)
             x = 80 + i*(cw_+gap)
-            self.chips.append((chip, int(x), 1330))
+            self.chips.append((chip, int(x), int(chip_y)))
+        self.chip_y = int(chip_y)
         # countdown sprites
         self.nums = [text_sprite(str(k), F_COUNT, ICE) for k in (4,3,2,1)]
         # check sprite
@@ -302,26 +315,27 @@ class QScene:
         if state == "green":
             d.rounded_rectangle([3,3,cw-4,ch-4], radius=18, outline=(46,204,113,90), width=6)
         # letter badge
-        bx, by, br = 18, (ch-56)//2, 28
+        bx, by, br = 16, (ch-52)//2, 26
         col = (22,125,145) if state != "green" else (46,204,113)
-        d.ellipse([bx,by,bx+56,by+56], fill=col+(255,))
+        d.ellipse([bx,by,bx+52,by+52], fill=col+(255,))
         spr = text_sprite(letter, F_BADGE, ICE)
-        im.paste(spr, (bx+28-spr.width//2, by+28-spr.height//2), spr)
+        im.paste(spr, (bx+26-spr.width//2, by+26-spr.height//2), spr)
         # icon
-        ic = Image.open(A+icon).convert("RGB").resize((108,108), Image.LANCZOS)
-        mask = Image.new("L", (108,108), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0,0,107,107], radius=14, fill=255)
-        iy = (ch-108)//2
-        im.paste(ic, (88, iy), mask)
-        d.rounded_rectangle([88, iy, 196, iy+107], radius=14, outline=(73,217,207,80), width=2)
+        ic = Image.open(A+icon).convert("RGB").resize((96,96), Image.LANCZOS)
+        mask = Image.new("L", (96,96), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0,0,95,95], radius=13, fill=255)
+        iy = (ch-96)//2
+        im.paste(ic, (82, iy), mask)
+        d.rounded_rectangle([82, iy, 178, iy+95], radius=13, outline=(73,217,207,80), width=2)
         # text
         d0 = ImageDraw.Draw(Image.new("RGB",(8,8)))
-        lines = wrap_text(text, F_OPT, cw-216, d0)
-        ty = (ch - len(lines)*(F_OPT.size+7))//2 + 2
+        fo = font_inter(24, "Medium")
+        lines = wrap_text(text, fo, cw-208, d0)
+        ty = (ch - len(lines)*(fo.size+7))//2 + 2
         tcol = (200,210,220,110) if state=="dim" else ICE
         for l in lines:
-            d.text((214, ty), l, font=F_OPT, fill=tcol)
-            ty += F_OPT.size + 7
+            d.text((190, ty), l, font=fo, fill=tcol)
+            ty += fo.size + 7
         return im
 
 SCENES = [QScene(q) for q in QS]
@@ -484,16 +498,16 @@ def render_question(sc, t, hint_end=False):
         ca = ease_out(rdt/0.4)
         if ca > 0:
             pos = sc.cards[ci]["pos"]
-            cx = pos[0] + 494 - 74; cy = pos[1] + 74 - 60*0
+            cx = pos[0] + 494 - 94; cy = pos[1] + 6
             sc__ = 0.8 + 0.2*ca
             w_ = int(120*sc__)
             ck = sc.check.resize((w_, w_), Image.BILINEAR) if w_ != 120 else sc.check
-            paste_fade(base, ck, (int(cx), int(pos[1]+74-60)), ca)
+            paste_fade(base, ck, (int(cx), int(cy)), ca)
         # sweep on correct card
         sw = rdt/0.55
         if 0 < sw < 1:
             pos = sc.cards[ci]["pos"]
-            sweep = card_sweep(494, 148, sw, green=True)
+            sweep = card_sweep(494, sc.card_h, sw, green=True)
             base.paste(sweep, pos, sweep)
         # explanation
         ea = ease_out((t - (q["rev"]+1.0))/0.6)
@@ -509,14 +523,14 @@ def render_question(sc, t, hint_end=False):
             if i if False else True:
                 # arrows between chips
                 d2 = ImageDraw.Draw(base)
-                for j in range(len(sc.chips)-1):
-                    ca2 = ease_out((t - (q["rev"]+1.55+j*0.45))/0.4)
-                    if ca2 > 0:
-                        x0 = sc.chips[j][1] + sc.chips[j][0].width + 2
-                        x1 = sc.chips[j+1][1] - 2
-                        ymid = 1330 + 33
-                        d2.line([(x0+2, ymid), (x1-8, ymid)], fill=(73,217,207,int(200*ca2)), width=3)
-                        d2.polygon([(x1-10, ymid-7),(x1-10, ymid+7),(x1-1, ymid)], fill=(73,217,207,int(230*ca2)))
+            for j in range(len(sc.chips)-1):
+                ca2 = ease_out((t - (q["rev"]+1.55+j*0.45))/0.4)
+                if ca2 > 0:
+                    ymid = sc.chip_y + 33
+                    x0 = sc.chips[j][1] + sc.chips[j][0].width + 2
+                    x1 = sc.chips[j+1][1] - 2
+                    d2.line([(x0+2, ymid), (x1-8, ymid)], fill=(73,217,207,int(200*ca2)), width=3)
+                    d2.polygon([(x1-10, ymid-7),(x1-10, ymid+7),(x1-1, ymid)], fill=(73,217,207,int(230*ca2)))
     return base
 
 _sweeps = {}
@@ -558,7 +572,25 @@ INTRO_BIG = INTRO_BG.resize((1296, int(ih*scale)), Image.LANCZOS)
 MARKERS = [text_sprite(str(i), font_mont(40), ICE) for i in range(1, 7)]
 SIX = text_sprite(["6 EMERGENCY", "CASES."], F_BIG, ICE)
 CAN = text_sprite(["CAN YOU MAKE", "THE RIGHT CALL?"], F_HOOK2, AQUA)
-RULE = text_sprite(["4 CHOICES  →  4 SECONDS", "ONE ANSWER"], F_RULE, (222,234,246))
+
+def build_rule():
+    seg1a = text_sprite("4 CHOICES", F_RULE, ICE)
+    seg1b = text_sprite("4 SECONDS", F_RULE, ICE)
+    seg2 = text_sprite("ONE ANSWER", F_RULE, AQUA)
+    arrow_w = 70
+    w1 = seg1a.width + arrow_w + seg1b.width
+    im = Image.new("RGBA", (max(w1, seg2.width) + 20, seg1a.height + seg2.height + 8), (0,0,0,0))
+    x0 = (im.width - w1)//2
+    im.paste(seg1a, (x0, 0), seg1a)
+    d = ImageDraw.Draw(im)
+    ax = x0 + seg1a.width + 8
+    ay = seg1a.height//2
+    d.line([(ax, ay), (ax+arrow_w-18, ay)], fill=AQUA+(255,), width=6)
+    d.polygon([(ax+arrow_w-20, ay-11),(ax+arrow_w-20, ay+11),(ax+arrow_w-2, ay)], fill=AQUA+(255,))
+    im.paste(seg1b, (ax+arrow_w-10, 0), seg1b)
+    im.paste(seg2, ((im.width-seg2.width)//2, seg1a.height+8), seg2)
+    return im
+RULE = build_rule()
 
 def render_intro(t):
     # push-in crop
@@ -591,41 +623,44 @@ def render_intro(t):
         base = Image.blend(base, ov, 0.18)
     base = base.convert("RGBA")
     d = ImageDraw.Draw(base)
-    # ECG across screen
+    # ECG across screen (kept above the bottom UI-safe zone)
     if 4.6 < t < 12.0:
-        amp = 60
-        y = 1560
-        draw_ecg(d, 40, W-40, y, amp, t*0.9, glow=True)
-    # dark panels for text legibility
+        amp = 54
+        y = 1370
+        draw_ecg(d, 60, W-60, y, amp, t*0.9, glow=True)
+    # soft gradient scrim for text legibility
     ov = Image.new("RGBA", (W,H), (0,0,0,0))
     do = ImageDraw.Draw(ov)
-    do.rectangle([0, 560, W, 1210], fill=(5, 12, 22, 120))
+    for yy in range(500, 1420):
+        f_ = min(1.0, min(yy-500, 1420-yy)/180.0)
+        do.line([(0, yy), (W, yy)], fill=(5, 12, 22, int(130*f_)))
     base.alpha_composite(ov)
     d = ImageDraw.Draw(base)
     # text 1
     a1 = ease_out((t-4.8)/0.5)
     if a1 > 0:
-        paste_fade(base, SIX, (540-SIX.width//2, 640-SIX.height//2), a1)
+        paste_fade(base, SIX, (540-SIX.width//2, 610-SIX.height//2), a1)
     # text 2
     a2 = ease_out((t-9.66)/0.5)
     if a2 > 0:
-        paste_fade(base, CAN, (540-CAN.width//2, 900-CAN.height//2), a2)
-    # six markers
+        paste_fade(base, CAN, (540-CAN.width//2, 880-CAN.height//2), a2)
+    # six markers (evenly centered, clear of edges)
     if t > 5.4:
-        mx0 = 540 - 3*70
+        spacing = 124
+        mx0 = 540 - int(2.5*spacing)
         for i in range(6):
             ma = ease_out((t - (5.6 + i*0.28))/0.3)
             if ma > 0:
                 d2 = ImageDraw.Draw(base)
-                x = mx0 + i*140
+                x = mx0 + i*spacing
                 col = (73,217,207,int(230*ma)) if i == 0 else (22,125,145,int(220*ma))
-                d2.ellipse([x-44, 1046-44, x+44, 1046+44], outline=col, width=4)
+                d2.ellipse([x-42, 1024-42, x+42, 1024+42], outline=col, width=4)
                 mk = MARKERS[i]
-                paste_fade(base, mk, (x-mk.width//2, 1046-mk.height//2), ma)
+                paste_fade(base, mk, (x-mk.width//2, 1024-mk.height//2), ma)
     # rule
     a3 = ease_out((t-13.04)/0.5)
     if a3 > 0:
-        paste_fade(base, RULE, (540-RULE.width//2, 1220-RULE.height//2), a3)
+        paste_fade(base, RULE, (540-RULE.width//2, 1200-RULE.height//2), a3)
     # watermark
     base.paste(WM, wm_pos, WM)
     return base
