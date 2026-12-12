@@ -24,12 +24,13 @@ def F(name, sz):
     return ImageFont.truetype(FDIR + f"Poppins-{name}.ttf", sz)
 
 F_Q     = F("Bold", 42)
-F_OPT   = F("SemiBold", 33)
+F_OPT   = F("SemiBold", 32)
 F_PROG  = F("Bold", 30)
-F_LET   = F("Bold", 30)
-F_EXPL  = F("Medium", 31)
+F_LET   = F("Bold", 29)
+F_EXPL  = F("Medium", 29)
 F_COUNT = F("ExtraBold", 150)
-F_INTRO = F("ExtraBold", 96)
+F_INTRO = F("ExtraBold", 92)
+F_CHIP  = F("SemiBold", 30)
 F_OUT1  = F("Bold", 52)
 F_OUT2  = F("SemiBold", 44)
 F_DISC  = F("Regular", 25)
@@ -241,15 +242,15 @@ QDATA = [
 # ---------------- layout constants ----------------
 Y_PILL   = 272
 PILL_H   = 46
-Y_QCARD  = 336
-QCARD_H  = 214
-Y_ILLU   = 566
-ILLU_H   = 296
-Y_OPT    = 878
-OPT_H    = 76
-OPT_GAP  = 12
-Y_EXPL   = 1248
-EXPL_H   = 96
+Y_QCARD  = 330
+QCARD_H  = 206
+Y_ILLU   = 550
+ILLU_H   = 390
+Y_OPT    = 954
+OPT_H    = 72
+OPT_GAP  = 11
+Y_EXPL   = 1252
+EXPL_H   = 92
 
 # ---------------- sprite pre-render ----------------
 def build_pill(prog):
@@ -270,29 +271,31 @@ def build_qcard(text):
 
 def build_illu(path):
     im = Image.open(path).convert("RGB")
-    face = fit_cover(im, (CW, ILLU_H))
-    spr = round_crop(face, 30, (CW, ILLU_H))
-    spr, m = card_sprite(CW, ILLU_H, 30)  # shadow layer
-    base = round_crop(face, 30, (CW, ILLU_H))
-    spr.alpha_composite(base, (m, m))
+    spr, m = card_sprite(CW, ILLU_H, 30)
+    iw, ih = CW - 48, ILLU_H - 40
+    sc = min(iw / im.width, ih / im.height)
+    nw, nh = int(im.width * sc), int(im.height * sc)
+    face = im.resize((nw, nh), Image.LANCZOS)
+    face = round_crop(face, 22, (nw, nh))
+    spr.alpha_composite(face, (m + (CW - nw) // 2, m + (ILLU_H - nh) // 2))
     return spr
 
 def build_option_card(text, icon_path, correct=False):
     spr, m = card_sprite(CW, OPT_H, 24, fill=TEAL if correct else WHITE)
     d = ImageDraw.Draw(spr)
-    bx = m + 15
-    by = m + (OPT_H - 46) / 2
+    bx = m + 14
+    by = m + (OPT_H - 44) / 2
     if correct:
-        d.ellipse([bx, by, bx + 46, by + 46], fill=WHITE)
-        d.text((bx + 16, by + 5), text[0], font=F_LET, fill=TEAL)
+        d.ellipse([bx, by, bx + 44, by + 44], fill=WHITE)
+        d.text((bx + 15, by + 4), text[0], font=F_LET, fill=TEAL)
         txt_col = WHITE
     else:
-        d.ellipse([bx, by, bx + 46, by + 46], fill=NAVY)
-        d.text((bx + 16, by + 5), text[0], font=F_LET, fill=WHITE)
+        d.ellipse([bx, by, bx + 44, by + 44], fill=NAVY)
+        d.text((bx + 15, by + 4), text[0], font=F_LET, fill=WHITE)
         txt_col = NAVY
-    d.text((bx + 70, m + (OPT_H - F_OPT.size * 1.25) / 2), text, font=F_OPT, fill=txt_col)
+    d.text((bx + 68, m + (OPT_H - F_OPT.size * 1.25) / 2), text, font=F_OPT, fill=txt_col)
     ic = Image.open(icon_path).convert("RGBA")
-    ih = 54
+    ih = 50
     iw = int(ic.width * ih / ic.height)
     ic = ic.resize((iw, ih), Image.LANCZOS)
     if correct:
@@ -310,7 +313,7 @@ def build_expl(text):
     spr, m = card_sprite(CW, EXPL_H, 24, fill=WHITE)
     d = ImageDraw.Draw(spr)
     d.rounded_rectangle([m, m, m + 10, m + EXPL_H], radius=5, fill=TEAL)
-    tb = text_block(text, F_EXPL, NAVY, CW - 80, align="center")
+    tb = text_block(text, F_EXPL, NAVY, CW - 80, align="center", lh_mult=1.22)
     spr.alpha_composite(tb, (m + 24 + int((CW - 48 - tb.width) / 2), m + int((EXPL_H - tb.height) / 2)))
     return spr
 
@@ -365,25 +368,39 @@ def render_intro(frame, t):
     e = TL["scenes"]["intro_end"]
     a = scene_alpha(t, 0.0, e, fin=0.4, fout=0.4)
     # logo icon
+    if not hasattr(render_intro, "_ic"):
+        icon_h = 300
+        iw = int(LOGO_ICON.width * icon_h / LOGO_ICON.height)
+        render_intro._ic = LOGO_ICON.resize((iw, icon_h), Image.LANCZOS)
     la = out_back(clamp((t - 0.15) / 0.6))
     bob = 6 * math.sin(t * 2.0)
-    icon_h = 320
-    iw = int(LOGO_ICON.width * icon_h / LOGO_ICON.height)
-    ic = LOGO_ICON.resize((iw, icon_h), Image.LANCZOS) if not hasattr(render_intro, "_ic") else render_intro._ic
-    if not hasattr(render_intro, "_ic"):
-        render_intro._ic = ic
-    paste(frame, ic, (W // 2, 620 + bob), alpha=a * clamp(la), scale=0.7 + 0.3 * la)
-    # big text
+    paste(frame, render_intro._ic, (W // 2, 500 + bob), alpha=a * clamp(la), scale=0.7 + 0.3 * la)
+    # chip: 5 QUESTIONS
+    ca = out_cubic(clamp((t - 0.75) / 0.45))
+    if not hasattr(render_intro, "_chip"):
+        d0 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        tw = int(d0.textlength("5 QUESTIONS", font=F_CHIP))
+        chip_w, chip_h = tw + 74, 48
+        chip = Image.new("RGBA", (chip_w + 8, chip_h + 8), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(chip)
+        dc.rounded_rectangle([4, 4, 4 + chip_w, 4 + chip_h], radius=24, fill=NAVY)
+        dc.ellipse([22, 4 + 17, 34, 4 + 29], fill=TEAL)
+        dc.text((46, 4 + (chip_h - F_CHIP.size * 1.2) / 2), "5 QUESTIONS", font=F_CHIP, fill=WHITE)
+        render_intro._chip = chip
+    paste(frame, render_intro._chip, (W // 2, 712 + int((1 - ca) * 26)), alpha=a * ca)
+    # big title
     ta = out_cubic(clamp((t - 1.05) / 0.55))
     if not hasattr(render_intro, "_txt"):
         render_intro._txt = text_block("Can you score 5/5?", F_INTRO, NAVY, 900)
     tb = render_intro._txt
-    paste(frame, tb, (W // 2, 940 + int((1 - ta) * 40)), alpha=a * ta)
-    # teal underline
+    ty = 890 + int((1 - ta) * 40)
+    paste(frame, tb, (W // 2, ty), alpha=a * ta)
+    # teal underline below the text block
     if ta > 0:
         d = ImageDraw.Draw(frame)
-        uw = int(300 * ta)
-        d.rounded_rectangle([W // 2 - uw // 2, 1010, W // 2 + uw // 2, 1022], radius=6, fill=TEAL + (int(230 * a * ta),))
+        uy = ty + tb.height // 2 + 16
+        uw = int(320 * ta)
+        d.rounded_rectangle([W // 2 - uw // 2, uy, W // 2 + uw // 2, uy + 10], radius=5, fill=TEAL + (int(230 * a * ta),))
 
 def render_question(frame, qi, t):
     A = Q_ASSETS[qi]
