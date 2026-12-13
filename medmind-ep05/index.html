@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" data-width="1080" data-height="1920" data-start="0" data-duration="99.21">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080,height=1920,initial-scale=1">
+<title>MedMind Daily | Emergency Quiz 4</title>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap");
+
+:root{
+  --midnight:#061A33;
+  --deep:#0B3768;
+  --teal:#1497B8;
+  --aqua:#4DEBFF;
+  --blue:#2B7CFF;
+  --sky:#9FDBFF;
+  --ice:#F4FAFF;
+  --red:#FF5C6C;
+  --amber:#FFC857;
+  --green:#4ADE9B;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:1080px;
+  height:1920px;
+  overflow:hidden;
+  background:var(--midnight);
+  color:var(--ice);
+  font-family:"Inter",sans-serif;
+}
+
+body{position:relative}
+
+.background{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 18% 10%,rgba(77,235,255,.32),transparent 30%),
+    radial-gradient(circle at 78% 18%,rgba(43,124,255,.28),transparent 32%),
+    radial-gradient(circle at 20% 75%,rgba(20,151,184,.22),transparent 34%),
+    radial-gradient(circle at 84% 78%,rgba(159,219,255,.18),transparent 32%),
+    linear-gradient(155deg,#061A33 0%,#0B3768 42%,#0A4F8F 68%,#061A33 100%);
+}
+
+.aurora{
+  position:absolute;
+  left:-300px;
+  width:1680px;
+  height:420px;
+  border-radius:50%;
+  filter:blur(70px);
+  opacity:.2;
+  mix-blend-mode:screen;
+  will-change:transform,opacity;
+}
+
+.aurora-1{top:60px;background:linear-gradient(90deg,rgba(43,124,255,0),rgba(77,235,255,.75),rgba(43,124,255,0))}
+.aurora-2{top:760px;background:linear-gradient(90deg,rgba(159,219,255,0),rgba(43,124,255,.7),rgba(159,219,255,0))}
+.aurora-3{top:1380px;background:linear-gradient(90deg,rgba(77,235,255,0),rgba(159,219,255,.6),rgba(77,235,255,0))}
+
+.rays{
+  position:absolute;
+  left:-200px;
+  top:-300px;
+  width:1480px;
+  height:1100px;
+  opacity:.16;
+  mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 195deg at 50% 0%,rgba(159,219,255,.55) 0deg,rgba(159,219,255,0) 6deg,rgba(159,219,255,0) 14deg);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);
+  mask-image:linear-gradient(180deg,#000,transparent 85%);
+  will-change:transform,opacity;
+}
+
+.grid{
+  position:absolute;
+  inset:0;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(159,219,255,.2) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(159,219,255,.2) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(circle at 50% 43%,#000,transparent 78%);
+  mask-image:radial-gradient(circle at 50% 43%,#000,transparent 78%);
+}
+
+.vignette{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 50% 38%,rgba(77,235,255,.08),transparent 35%),
+    radial-gradient(circle at 50% 48%,transparent 42%,rgba(3,15,31,.62));
+}
+
+.glow{
+  position:absolute;
+  width:520px;
+  height:520px;
+  border-radius:50%;
+  filter:blur(95px);
+  opacity:.2;
+  will-change:transform,opacity;
+}
+
+.glow-a{left:-170px;top:230px;background:#4DEBFF}
+.glow-b{right:-180px;top:860px;background:#2B7CFF}
+.glow-c{left:280px;bottom:-200px;background:#9FDBFF;opacity:.14}
+
+.particle{
+  position:absolute;
+  border-radius:50%;
+  background:#9FDBFF;
+  box-shadow:0 0 26px rgba(159,219,255,.9);
+  opacity:.32;
+  will-change:transform,opacity;
+}
+
+.p1{width:8px;height:8px;left:112px;top:395px}
+.p2{width:5px;height:5px;right:126px;top:615px}
+.p3{width:10px;height:10px;left:192px;bottom:415px}
+.p4{width:6px;height:6px;right:172px;bottom:292px}
+.p5{width:5px;height:5px;left:522px;top:272px}
+.p6{width:7px;height:7px;left:860px;top:1180px}
+.p7{width:6px;height:6px;left:70px;top:1010px}
+
+.clip{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  will-change:opacity,transform;
+}
+
+.watermark{
+  position:absolute;
+  z-index:46;
+  top:54px;
+  left:56px;
+  width:188px;
+  height:78px;
+  object-fit:contain;
+  opacity:.5;
+  filter:drop-shadow(0 8px 20px rgba(0,20,50,.4));
+}
+
+.progress-shell{
+  position:absolute;
+  z-index:44;
+  top:150px;
+  left:70px;
+  right:70px;
+}
+
+.progress-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:rgba(244,250,255,.7);
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.14em;
+}
+
+.progress-label span:last-child{color:var(--aqua)}
+
+.progress-track{
+  position:relative;
+  height:10px;
+  margin-top:14px;
+  border-radius:999px;
+  overflow:hidden;
+  background:rgba(244,250,255,.14);
+}
+
+.progress-fill{
+  position:absolute;
+  inset:0 auto 0 0;
+  border-radius:999px;
+  background:linear-gradient(90deg,#2B7CFF,#4DEBFF,#9FDBFF);
+  box-shadow:0 0 26px rgba(77,235,255,.58);
+}
+
+.topband{
+  position:absolute;
+  z-index:20;
+  top:206px;
+  left:70px;
+  right:70px;
+  text-align:center;
+  will-change:transform,opacity;
+}
+
+.eyebrow{
+  color:var(--aqua);
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.title{
+  margin-top:16px;
+  font-size:62px;
+  line-height:1.03;
+  font-weight:900;
+  letter-spacing:-.05em;
+  text-shadow:0 4px 26px rgba(0,25,60,.45);
+}
+
+.title.small{font-size:54px}
+
+.aqua{color:var(--aqua)}
+.red{color:var(--red)}
+.amber{color:var(--amber)}
+.green{color:var(--green)}
+
+.photo-frame{
+  position:absolute;
+  z-index:5;
+  top:440px;
+  left:64px;
+  right:64px;
+  height:520px;
+  overflow:hidden;
+  border-radius:46px;
+  border:1px solid rgba(77,235,255,.42);
+  background:#0A2440;
+  box-shadow:
+    0 34px 95px rgba(0,35,80,.48),
+    0 0 60px rgba(43,124,255,.16),
+    inset 0 1px 0 rgba(255,255,255,.1);
+  will-change:transform,opacity;
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scale(1.03);
+  filter:saturate(1.08) contrast(1.06) brightness(.94);
+  will-change:transform;
+}
+
+.photo-frame::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(6,26,51,.02),rgba(6,26,51,.06) 44%,rgba(6,26,51,.84)),
+    linear-gradient(90deg,rgba(6,26,51,.16),transparent 45%,rgba(6,26,51,.12));
+}
+
+.scan-line{
+  position:absolute;
+  z-index:6;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  opacity:.9;
+  background:linear-gradient(90deg,transparent,#9FDBFF,#4DEBFF,transparent);
+  box-shadow:0 0 34px rgba(77,235,255,.9);
+}
+
+.options{
+  position:absolute;
+  z-index:22;
+  top:1005px;
+  left:74px;
+  right:74px;
+  display:grid;
+  gap:16px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  min-height:120px;
+  padding:22px 30px;
+  border-radius:30px;
+  background:rgba(5,24,48,.86);
+  border:1px solid rgba(159,219,255,.28);
+  box-shadow:0 24px 70px rgba(0,35,80,.36),inset 0 1px 0 rgba(255,255,255,.08);
+  will-change:transform,opacity,background-color,border-color,box-shadow;
+}
+
+.option-letter{
+  width:72px;
+  height:72px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:22px;
+  color:#9FDBFF;
+  font-size:32px;
+  font-weight:900;
+  background:rgba(77,235,255,.14);
+  border:1px solid rgba(159,219,255,.42);
+}
+
+.option-text{
+  color:rgba(244,250,255,.74);
+  font-size:31px;
+  line-height:1.15;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+
+.mark{
+  margin-left:auto;
+  width:54px;
+  height:54px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:29px;
+  font-weight:900;
+  opacity:0;
+}
+
+.mark.ok{color:#06281D;background:var(--green)}
+.mark.no{color:var(--ice);background:rgba(255,92,108,.78)}
+
+.timer{
+  position:absolute;
+  z-index:30;
+  left:50%;
+  top:1545px;
+  width:190px;
+  height:190px;
+  margin-left:-95px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:rgba(5,24,48,.94);
+  border:3px solid rgba(159,219,255,.6);
+  box-shadow:0 0 60px rgba(77,235,255,.32),0 22px 60px rgba(0,25,60,.45);
+  opacity:0;
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+
+.timer-number{
+  color:var(--aqua);
+  font-size:96px;
+  line-height:1;
+  font-weight:900;
+  letter-spacing:-.05em;
+}
+
+.timer-ring{
+  position:absolute;
+  inset:-16px;
+  border-radius:50%;
+  border:3px solid rgba(77,235,255,.6);
+}
+
+.answer-banner{
+  position:absolute;
+  z-index:30;
+  left:92px;
+  right:92px;
+  top:1510px;
+  padding:28px 34px;
+  border-radius:34px;
+  text-align:center;
+  background:rgba(8,44,44,.94);
+  border:1px solid rgba(74,222,155,.55);
+  box-shadow:0 0 50px rgba(74,222,155,.2),0 24px 65px rgba(0,25,60,.44);
+  opacity:0;
+  visibility:hidden;
+  will-change:transform,opacity;
+}
+
+.answer-label{
+  color:var(--green);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:.15em;
+}
+
+.answer-text{
+  margin-top:9px;
+  color:var(--ice);
+  font-size:37px;
+  line-height:1.1;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+
+.answer-why{
+  margin-top:11px;
+  color:rgba(244,250,255,.78);
+  font-size:23px;
+  line-height:1.3;
+  font-weight:600;
+}
+
+.hook-shell{
+  position:absolute;
+  z-index:18;
+  top:430px;
+  left:76px;
+  right:76px;
+  height:900px;
+  padding:56px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:52px;
+  background:radial-gradient(circle at 50% 32%,rgba(77,235,255,.22),transparent 46%),rgba(5,24,48,.86);
+  border:1px solid rgba(159,219,255,.4);
+  box-shadow:0 38px 110px rgba(0,35,80,.5),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.hook-badge{
+  padding:16px 30px;
+  border-radius:999px;
+  color:#04152A;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:.1em;
+  background:linear-gradient(135deg,#9FDBFF,#4DEBFF,#2B7CFF);
+  box-shadow:0 22px 60px rgba(77,235,255,.28);
+}
+
+.hook-shell h1{
+  margin-top:34px;
+  font-size:88px;
+  line-height:.97;
+  font-weight:900;
+  letter-spacing:-.06em;
+}
+
+.hook-shell p{
+  margin-top:28px;
+  max-width:800px;
+  color:rgba(244,250,255,.78);
+  font-size:32px;
+  line-height:1.3;
+  font-weight:650;
+}
+
+.hook-strip{
+  margin-top:40px;
+  width:100%;
+  padding:24px;
+  border-radius:999px;
+  color:var(--ice);
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:.04em;
+  background:linear-gradient(135deg,#FF6877,#C73348);
+  box-shadow:0 22px 60px rgba(255,92,108,.24);
+}
+
+.score-grid{
+  position:absolute;
+  z-index:20;
+  top:470px;
+  left:78px;
+  right:78px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:18px;
+}
+
+.score-card{
+  min-height:196px;
+  padding:26px;
+  border-radius:32px;
+  text-align:center;
+  background:rgba(5,24,48,.86);
+  border:1px solid rgba(159,219,255,.3);
+  box-shadow:0 24px 70px rgba(0,35,80,.36),inset 0 1px 0 rgba(255,255,255,.08);
+  will-change:transform,opacity;
+}
+
+.score-card strong{
+  display:block;
+  color:var(--aqua);
+  font-size:30px;
+  font-weight:900;
+}
+
+.score-card span{
+  display:block;
+  margin-top:10px;
+  color:rgba(244,250,255,.72);
+  font-size:20px;
+  line-height:1.25;
+  font-weight:650;
+}
+
+.score-cta{
+  position:absolute;
+  z-index:22;
+  left:96px;
+  right:96px;
+  top:1140px;
+  padding:34px;
+  border-radius:40px;
+  text-align:center;
+  background:rgba(5,24,48,.88);
+  border:1px solid rgba(159,219,255,.42);
+  box-shadow:0 26px 75px rgba(0,35,80,.42),inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.score-cta h3{
+  font-size:56px;
+  line-height:1.04;
+  font-weight:900;
+  letter-spacing:-.045em;
+}
+
+.score-cta p{
+  margin-top:18px;
+  color:rgba(244,250,255,.76);
+  font-size:28px;
+  line-height:1.3;
+  font-weight:650;
+}
+
+.outro-logo-card{
+  position:absolute;
+  z-index:18;
+  top:360px;
+  left:120px;
+  right:120px;
+  height:620px;
+  padding:62px;
+  display:grid;
+  place-items:center;
+  border-radius:52px;
+  background:#fff;
+  box-shadow:0 42px 120px rgba(0,35,80,.52),0 0 90px rgba(77,235,255,.2);
+}
+
+.outro-logo-card img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.outro-copy{
+  position:absolute;
+  z-index:18;
+  top:1080px;
+  left:72px;
+  right:72px;
+  text-align:center;
+}
+
+.outro-copy h2{
+  font-size:67px;
+  line-height:1.03;
+  font-weight:900;
+  letter-spacing:-.052em;
+}
+
+.outro-copy p{
+  margin-top:22px;
+  color:rgba(244,250,255,.76);
+  font-size:29px;
+  line-height:1.3;
+  font-weight:600;
+}
+
+.follow-button{
+  position:absolute;
+  z-index:18;
+  top:1420px;
+  left:205px;
+  right:205px;
+  height:112px;
+  display:grid;
+  place-items:center;
+  border-radius:999px;
+  color:#04152A;
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:.055em;
+  background:linear-gradient(135deg,#9FDBFF,#4DEBFF,#2B7CFF);
+  box-shadow:0 25px 70px rgba(77,235,255,.3);
+}
+
+.subtitle-layer{
+  position:absolute;
+  z-index:60;
+  left:66px;
+  right:66px;
+  bottom:168px;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.subtitle{
+  position:absolute;
+  bottom:0;
+  max-width:948px;
+  padding:20px 30px;
+  border-radius:24px;
+  text-align:center;
+  font-size:36px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:-.012em;
+  opacity:0;
+  visibility:hidden;
+  background:rgba(4,18,38,.88);
+  border:1px solid rgba(159,219,255,.28);
+  box-shadow:0 15px 44px rgba(0,20,50,.48),0 0 30px rgba(43,124,255,.1);
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+
+.disclaimer{
+  position:absolute;
+  z-index:58;
+  left:74px;
+  right:74px;
+  bottom:96px;
+  text-align:center;
+  color:rgba(244,250,255,.55);
+  font-size:18px;
+  line-height:1.35;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+<div class="background"></div>
+<div class="aurora aurora-1"></div>
+<div class="aurora aurora-2"></div>
+<div class="aurora aurora-3"></div>
+<div class="rays"></div>
+<div class="grid"></div>
+<div class="vignette"></div>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+<div class="glow glow-c"></div>
+
+<div class="particle p1"></div>
+<div class="particle p2"></div>
+<div class="particle p3"></div>
+<div class="particle p4"></div>
+<div class="particle p5"></div>
+<div class="particle p6"></div>
+<div class="particle p7"></div>
+
+<div id="scene-hook" class="clip" data-start="0" data-duration="8.29" data-track-index="1">
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="hook-shell">
+    <div class="hook-badge">EMERGENCY QUIZ 4</div>
+    <h1>Speed <span class="aqua">round.</span></h1>
+    <p>Three emergency questions. Most people miss the last one.</p>
+    <div class="hook-strip">KEEP SCORE</div>
+  </div>
+</div>
+<div id="scene-q1" class="clip" data-start="8.29" data-duration="25.98" data-track-index="1">
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="progress-shell">
+    <div class="progress-label"><span>QUESTION 1 OF 3</span><span>ELECTRIC SHOCK</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:33.3%"></div></div>
+  </div>
+  <div class="topband">
+    <div class="eyebrow">Question 01</div>
+    <div class="title small">A coworker is being shocked by a <span class="red">live wire</span> and can’t let go. What first?</div>
+  </div>
+  <div class="photo-frame">
+    <img src="assets/q1_shock.jpg" alt="Electrician working on live power lines">
+    <div class="scan-line" id="scan-q1"></div>
+  </div>
+  <div class="options" id="opts-q1">
+    <div class="option" id="q1-a"><div class="option-letter">A</div><div class="option-text">Cut the power before touching them</div><div class="mark ok">✓</div></div>
+    <div class="option" id="q1-b"><div class="option-letter">B</div><div class="option-text">Pull them away by the arm</div><div class="mark no">✕</div></div>
+    <div class="option" id="q1-c"><div class="option-letter">C</div><div class="option-text">Splash water on the wire</div><div class="mark no">✕</div></div>
+    <div class="option" id="q1-d"><div class="option-letter">D</div><div class="option-text">Wait for the shock to stop</div><div class="mark no">✕</div></div>
+  </div>
+  <div class="timer" id="timer-q1"><div class="timer-ring" id="ring-q1"></div><div class="timer-number" id="num-q1">3</div></div>
+  <div class="answer-banner" id="ans-q1">
+    <div class="answer-label">CORRECT ANSWER</div>
+    <div class="answer-text">A. Cut the power before touching them</div>
+    <div class="answer-why">Electricity travels through you too. Kill the source, then help.</div>
+  </div>
+</div>
+<div id="scene-q2" class="clip" data-start="34.27" data-duration="26.14" data-track-index="1">
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="progress-shell">
+    <div class="progress-label"><span>QUESTION 2 OF 3</span><span>SEVERE BLEEDING</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:66.6%"></div></div>
+  </div>
+  <div class="topband">
+    <div class="eyebrow">Question 02</div>
+    <div class="title">A deep cut is <span class="red">spurting blood.</span> What do you do first?</div>
+  </div>
+  <div class="photo-frame">
+    <img src="assets/q2_bleeding.jpg" alt="Paramedic applying a pressure bandage to a bleeding arm">
+    <div class="scan-line" id="scan-q2"></div>
+  </div>
+  <div class="options" id="opts-q2">
+    <div class="option" id="q2-a"><div class="option-letter">A</div><div class="option-text">Lift the cloth to check</div><div class="mark no">✕</div></div>
+    <div class="option" id="q2-b"><div class="option-letter">B</div><div class="option-text">Apply a tourniquet immediately</div><div class="mark no">✕</div></div>
+    <div class="option" id="q2-c"><div class="option-letter">C</div><div class="option-text">Press hard with a clean cloth and keep pressing</div><div class="mark ok">✓</div></div>
+    <div class="option" id="q2-d"><div class="option-letter">D</div><div class="option-text">Rinse it under cold water</div><div class="mark no">✕</div></div>
+  </div>
+  <div class="timer" id="timer-q2"><div class="timer-ring" id="ring-q2"></div><div class="timer-number" id="num-q2">3</div></div>
+  <div class="answer-banner" id="ans-q2">
+    <div class="answer-label">CORRECT ANSWER</div>
+    <div class="answer-text">C. Press hard and keep pressing</div>
+    <div class="answer-why">Pressure stops bleeding. Lifting the cloth rips the clot off.</div>
+  </div>
+</div>
+<div id="scene-q3" class="clip" data-start="60.41" data-duration="25.57" data-track-index="1">
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="progress-shell">
+    <div class="progress-label"><span>QUESTION 3 OF 3</span><span>HEAD INJURY</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+  </div>
+  <div class="topband">
+    <div class="eyebrow">Question 03</div>
+    <div class="title small">After a fall: headache and <span class="red">repeated vomiting.</span> What now?</div>
+  </div>
+  <div class="photo-frame">
+    <img src="assets/q3_headinjury.jpg" alt="Man holding his head in pain after a fall">
+    <div class="scan-line" id="scan-q3"></div>
+  </div>
+  <div class="options" id="opts-q3">
+    <div class="option" id="q3-a"><div class="option-letter">A</div><div class="option-text">Painkiller and coffee</div><div class="mark no">✕</div></div>
+    <div class="option" id="q3-b"><div class="option-letter">B</div><div class="option-text">Call 911 — vomiting is a red flag</div><div class="mark ok">✓</div></div>
+    <div class="option" id="q3-c"><div class="option-letter">C</div><div class="option-text">Ice the bump and wait</div><div class="mark no">✕</div></div>
+    <div class="option" id="q3-d"><div class="option-letter">D</div><div class="option-text">Help them walk it off</div><div class="mark no">✕</div></div>
+  </div>
+  <div class="timer" id="timer-q3"><div class="timer-ring" id="ring-q3"></div><div class="timer-number" id="num-q3">3</div></div>
+  <div class="answer-banner" id="ans-q3">
+    <div class="answer-label">CORRECT ANSWER</div>
+    <div class="answer-text">B. Call 911 — vomiting is a red flag</div>
+    <div class="answer-why">Repeated vomiting after a head injury signals brain bleeding.</div>
+  </div>
+</div>
+<div id="scene-score" class="clip" data-start="85.98" data-duration="6.73" data-track-index="1">
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="topband">
+    <div class="eyebrow">Final score</div>
+    <div class="title">How many did you get <span class="aqua">right?</span></div>
+  </div>
+  <div class="score-grid">
+    <div class="score-card"><strong>0 – 1</strong><span>Worth a refresher. Save this reel.</span></div>
+    <div class="score-card"><strong>2</strong><span>Solid. One slipped away.</span></div>
+    <div class="score-card"><strong>3</strong><span>Perfect. Share it with someone.</span></div>
+  </div>
+  <div class="score-cta">
+    <h3>Comment your score out of 3</h3>
+    <p>Then follow for the next speed round.</p>
+  </div>
+</div>
+<div id="scene-outro" class="clip" data-start="92.71" data-duration="6.50" data-track-index="1">
+  <div class="outro-logo-card"><img src="assets/logo.jpg" alt="MedMind Daily"></div>
+  <div class="outro-copy">
+    <h2>Healthcare explained <span class="aqua">simply.</span></h2>
+    <p>Know the warning signs. Protect your health.</p>
+  </div>
+  <div class="follow-button">FOLLOW MEDMIND DAILY</div>
+</div>
+
+<div class="subtitle-layer">
+  <div class="subtitle" id="s1">Emergency Quiz four. <span class="aqua">Speed round.</span> Three questions. Most people miss the last one. <span class="aqua">Keep score.</span></div>
+  <div class="subtitle" id="s2">Question one. A coworker is being shocked by a live wire and can’t let go. What do you do first?</div>
+  <div class="subtitle" id="s3">A. Cut the power. B. Pull them away. C. Splash water. D. Wait.</div>
+  <div class="subtitle" id="s4">Three. Two. One.</div>
+  <div class="subtitle" id="s5">The answer is <span class="green">A.</span> Never touch them. Cut the power, or use something dry and non-conductive. Then call 911.</div>
+  <div class="subtitle" id="s6">Question two. A deep cut is spurting blood. What do you do first?</div>
+  <div class="subtitle" id="s7">A. Peek under the cloth. B. Tourniquet. C. Press hard and keep pressing. D. Rinse it.</div>
+  <div class="subtitle" id="s8">Three. Two. One.</div>
+  <div class="subtitle" id="s9">The answer is <span class="green">C.</span> Firm, continuous pressure. Don’t peek, don’t stop. Call 911 if it soaks through.</div>
+  <div class="subtitle" id="s10">Question three. After a fall, someone has a headache and keeps vomiting. What now?</div>
+  <div class="subtitle" id="s11">A. Painkiller and coffee. B. Call 911. C. Ice and wait. D. Walk it off.</div>
+  <div class="subtitle" id="s12">Three. Two. One.</div>
+  <div class="subtitle" id="s13">The answer is <span class="green">B.</span> Vomiting after a head injury is a red flag for brain bleeding. Emergency care now.</div>
+  <div class="subtitle" id="s14">How many did you get right? <span class="aqua">Comment your score out of three.</span></div>
+  <div class="subtitle" id="s15">Healthcare explained <span class="aqua">simply.</span> Know the warning signs.</div>
+</div>
+
+<div class="disclaimer">
+  Educational information only. This quiz is not medical training or medical advice. Call 911 immediately for a suspected emergency.
+</div>
+
+<audio id="voiceover" src="assets/voiceover.mp3" preload="auto" autoplay data-start="0" data-duration="99.21" data-track-index="20"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+
+function showScene(selector,start,duration){
+  tl.set(selector,{autoAlpha:1},start);
+  tl.set(selector,{autoAlpha:0},start+duration);
+}
+
+function showSubtitle(selector,start,duration){
+  tl.fromTo(selector,{autoAlpha:0,y:20,scale:0.985},{autoAlpha:1,y:0,scale:1,duration:0.26,ease:"power3.out"},start);
+  tl.to(selector,{autoAlpha:0,y:-10,duration:0.22,ease:"power2.in"},start+duration-0.22);
+}
+
+showScene("#scene-hook",0.00,8.29);
+showScene("#scene-q1",8.29,25.98);
+showScene("#scene-q2",34.27,26.14);
+showScene("#scene-q3",60.41,25.57);
+showScene("#scene-score",85.98,6.73);
+showScene("#scene-outro",92.71,6.50);
+
+/* Blue aurora background motion */
+tl.to(".aurora-1",{x:260,y:50,opacity:0.34,duration:9,repeat:21,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".aurora-2",{x:-280,y:-40,opacity:0.32,duration:11,repeat:17,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".aurora-3",{x:220,y:-60,opacity:0.3,duration:10,repeat:19,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".rays",{rotation:9,x:60,opacity:0.26,duration:12,repeat:15,yoyo:true,ease:"sine.inOut",transformOrigin:"50% 0%"},0);
+
+tl.to(".glow-a",{x:220,y:120,opacity:0.3,duration:11,repeat:18,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".glow-b",{x:-220,y:-130,opacity:0.3,duration:13,repeat:15,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".glow-c",{x:-120,y:-180,opacity:0.22,duration:12,repeat:16,yoyo:true,ease:"sine.inOut"},0);
+
+tl.to(".p1",{x:45,y:-110,opacity:0.6,duration:5,repeat:40,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p2",{x:-55,y:-85,opacity:0.55,duration:4.4,repeat:45,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p3",{x:38,y:-95,opacity:0.55,duration:5.4,repeat:37,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p4",{x:-40,y:-90,opacity:0.58,duration:4.8,repeat:41,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p5",{x:25,y:-70,opacity:0.5,duration:4.2,repeat:47,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p6",{x:-35,y:-100,opacity:0.55,duration:5.1,repeat:39,yoyo:true,ease:"sine.inOut"},0);
+tl.to(".p7",{x:30,y:-80,opacity:0.5,duration:4.6,repeat:43,yoyo:true,ease:"sine.inOut"},0);
+
+tl.from("#scene-hook .hook-shell",{opacity:0,scale:0.93,duration:0.55,ease:"power3.out"},0.12);
+tl.from("#scene-hook .hook-badge",{opacity:0,y:-28,scale:0.8,duration:0.45,ease:"back.out(1.8)"},0.35);
+tl.from("#scene-hook h1",{opacity:0,y:40,duration:0.5,ease:"power3.out"},0.7);
+tl.from("#scene-hook p",{opacity:0,y:28,duration:0.42,ease:"power3.out"},1.15);
+tl.from("#scene-hook .hook-strip",{opacity:0,scale:0.72,duration:0.46,ease:"back.out(1.8)"},1.6);
+tl.to("#scene-hook .hook-strip",{scale:1.04,duration:0.35,repeat:4,yoyo:true,ease:"sine.inOut"},2.2);
+
+const REST = {
+  backgroundColor:"rgba(5,24,48,0.86)",
+  borderColor:"rgba(159,219,255,0.28)",
+  boxShadow:"0 24px 70px rgba(0,35,80,.36)",
+  scale:1
+};
+const REST_TEXT = {color:"rgba(244,250,255,0.74)"};
+const REST_LETTER = {
+  backgroundColor:"rgba(77,235,255,0.14)",
+  borderColor:"rgba(159,219,255,0.42)",
+  color:"#9FDBFF",
+  boxShadow:"0 0 0px rgba(159,219,255,0)"
+};
+
+const ACTIVE = {
+  backgroundColor:"rgba(14,61,112,0.98)",
+  borderColor:"rgba(159,219,255,0.95)",
+  boxShadow:"0 0 54px rgba(77,235,255,.38),0 20px 55px rgba(0,28,70,.42)",
+  scale:1.035
+};
+const ACTIVE_TEXT = {color:"#F4FAFF"};
+const ACTIVE_LETTER = {
+  backgroundColor:"#9FDBFF",
+  borderColor:"#9FDBFF",
+  color:"#04152A",
+  boxShadow:"0 0 28px rgba(159,219,255,.75)"
+};
+
+function withDuration(styleObject,duration){
+  const copy = Object.assign({},styleObject);
+  copy.duration = duration;
+  copy.ease = "power2.out";
+  return copy;
+}
+
+/* Each option appears when its letter is spoken, lights up while read, then settles */
+function revealOptions(qid,qStart,options,revealAt){
+  const letters = Object.keys(options);
+
+  letters.forEach(function(letter){
+    const el = "#" + qid + "-" + letter;
+    tl.set(el,{opacity:0,x:-46},qStart);
+    tl.set(el + " .option-text",REST_TEXT,qStart);
+    tl.set(el + " .option-letter",REST_LETTER,qStart);
+  });
+
+  letters.forEach(function(letter,index){
+    const el = "#" + qid + "-" + letter;
+    const start = options[letter].start;
+    const nextStart = index + 1 < letters.length ? options[letters[index + 1]].start : revealAt - 0.15;
+
+    tl.fromTo(el,
+      {opacity:0,x:-46},
+      {opacity:1,x:0,duration:0.32,ease:"power3.out"},
+      start - 0.15
+    );
+
+    tl.to(el,withDuration(ACTIVE,0.26),start);
+    tl.to(el + " .option-text",withDuration(ACTIVE_TEXT,0.26),start);
+    tl.to(el + " .option-letter",withDuration(ACTIVE_LETTER,0.26),start);
+
+    tl.to(el,{scale:1.055,duration:0.17,yoyo:true,repeat:1,ease:"sine.inOut"},start+0.05);
+
+    tl.to(el,withDuration(REST,0.3),nextStart);
+    tl.to(el + " .option-text",withDuration(REST_TEXT,0.3),nextStart);
+    tl.to(el + " .option-letter",withDuration(REST_LETTER,0.3),nextStart);
+  });
+}
+
+function buildQuestion(config){
+  const id = config.id;
+  const qStart = config.qStart;
+  const countTimes = config.countTimes;
+  const revealAt = config.revealAt;
+  const sceneEnd = config.sceneEnd;
+  const correct = config.correct;
+  const wrong = config.wrong;
+  const options = config.options;
+
+  tl.from("#scene-" + id + " .progress-shell",{opacity:0,y:-22,duration:0.4,ease:"power3.out"},qStart+0.08);
+  tl.from("#scene-" + id + " .progress-fill",{scaleX:0,transformOrigin:"left center",duration:0.7,ease:"power2.out"},qStart+0.18);
+  tl.from("#scene-" + id + " .topband",{opacity:0,y:34,duration:0.52,ease:"power3.out"},qStart+0.15);
+  tl.from("#scene-" + id + " .photo-frame",{opacity:0,y:56,scale:0.95,duration:0.66,ease:"power3.out"},qStart+0.42);
+  tl.to("#scene-" + id + " .photo-frame img",{scale:1.12,x:-16,duration:sceneEnd-qStart-0.6,ease:"none"},qStart+0.5);
+  tl.fromTo("#scan-" + id,{y:0},{y:516,duration:1.8,repeat:1,ease:"power1.inOut"},qStart+0.75);
+
+  revealOptions(id,qStart,options,revealAt);
+
+  tl.set("#num-" + id,{innerText:"3"},countTimes[0]-0.3);
+  tl.fromTo("#timer-" + id,{autoAlpha:0,scale:0.6},{autoAlpha:1,scale:1,duration:0.3,ease:"back.out(1.9)"},countTimes[0]-0.3);
+
+  for(let step=0;step<countTimes.length;step++){
+    const at = countTimes[step];
+    const value = String(3-step);
+    tl.set("#num-" + id,{innerText:value},at);
+    tl.fromTo("#num-" + id,{scale:1.45,opacity:0.35},{scale:1,opacity:1,duration:0.3,ease:"back.out(2)"},at);
+    tl.fromTo("#ring-" + id,{scale:0.8,opacity:0.85},{scale:1.35,opacity:0,duration:0.8,ease:"power2.out"},at);
+  }
+
+  tl.to("#timer-" + id,{autoAlpha:0,scale:0.72,duration:0.28,ease:"power2.in"},revealAt-0.25);
+
+  tl.to("#" + correct,{
+    backgroundColor:"rgba(10,56,50,0.95)",
+    borderColor:"rgba(74,222,155,0.7)",
+    boxShadow:"0 0 44px rgba(74,222,155,0.26)",
+    scale:1,
+    duration:0.3,
+    ease:"power2.out"
+  },revealAt);
+
+  tl.to("#" + correct + " .option-text",{color:"#F4FAFF",duration:0.3},revealAt);
+
+  tl.to("#" + correct + " .option-letter",{
+    backgroundColor:"#4ADE9B",
+    borderColor:"#4ADE9B",
+    color:"#06281D",
+    boxShadow:"0 0 20px rgba(74,222,155,.6)",
+    duration:0.3,
+    ease:"power2.out"
+  },revealAt);
+
+  tl.to("#" + correct,{scale:1.04,duration:0.3,yoyo:true,repeat:1,ease:"sine.inOut"},revealAt);
+  tl.to("#" + correct + " .mark",{opacity:1,scale:1.15,duration:0.3,ease:"back.out(2)"},revealAt+0.05);
+
+  for(let index=0;index<wrong.length;index++){
+    tl.to("#" + wrong[index],{
+      opacity:0.34,
+      borderColor:"rgba(255,92,108,0.3)",
+      duration:0.3,
+      ease:"power2.out"
+    },revealAt+0.08+index*0.07);
+
+    tl.to("#" + wrong[index] + " .mark",{opacity:0.8,duration:0.25,ease:"power2.out"},revealAt+0.1+index*0.07);
+  }
+
+  tl.fromTo("#ans-" + id,{autoAlpha:0,y:42,scale:0.9},{autoAlpha:1,y:0,scale:1,duration:0.48,ease:"back.out(1.6)"},revealAt+0.18);
+  tl.to("#ans-" + id,{autoAlpha:0,y:-18,duration:0.3,ease:"power2.in"},sceneEnd-0.35);
+}
+
+buildQuestion({
+  id:"q1",qStart:8.29,sceneEnd:34.27,
+  countTimes:[22.75,23.58,24.31],revealAt:25.38,
+  correct:"q1-a",wrong:["q1-b","q1-c","q1-d"],
+  options:{a:{start:16.31},b:{start:17.92},c:{start:19.51},d:{start:21.34}}
+});
+
+buildQuestion({
+  id:"q2",qStart:34.27,sceneEnd:60.41,
+  countTimes:[48.95,49.77,50.50],revealAt:51.57,
+  correct:"q2-c",wrong:["q2-a","q2-b","q2-d"],
+  options:{a:{start:40.43},b:{start:42.16},c:{start:44.30},d:{start:46.99}}
+});
+
+buildQuestion({
+  id:"q3",qStart:60.41,sceneEnd:85.98,
+  countTimes:[75.47,76.30,77.03],revealAt:78.10,
+  correct:"q3-b",wrong:["q3-a","q3-c","q3-d"],
+  options:{a:{start:67.83},b:{start:70.01},c:{start:72.10},d:{start:73.84}}
+});
+
+
+
+
+tl.from("#scene-score .topband",{opacity:0,y:32,duration:0.48,ease:"power3.out"},86.08);
+tl.from("#scene-score .score-card",{opacity:0,y:44,scale:0.9,duration:0.44,stagger:0.2,ease:"back.out(1.6)"},86.48);
+tl.from("#scene-score .score-cta",{opacity:0,y:48,duration:0.48,ease:"power3.out"},87.38);
+tl.to("#scene-score .score-cta",{scale:1.02,duration:0.4,repeat:3,yoyo:true,ease:"sine.inOut"},88.08);
+
+tl.from("#scene-outro .outro-logo-card",{opacity:0,scale:0.74,rotation:-2,duration:0.58,ease:"back.out(1.5)"},92.76);
+tl.from("#scene-outro .outro-copy",{opacity:0,y:30,duration:0.42,ease:"power3.out"},93.21);
+tl.from("#scene-outro .follow-button",{opacity:0,y:32,scale:0.88,duration:0.42,ease:"back.out(1.7)"},93.61);
+
+showSubtitle("#s1",0.35,7.14);
+showSubtitle("#s2",9.44,6.64);
+showSubtitle("#s3",16.18,6.33);
+showSubtitle("#s4",22.76,2.63);
+showSubtitle("#s5",25.48,7.94);
+showSubtitle("#s6",35.42,4.79);
+showSubtitle("#s7",40.31,8.39);
+showSubtitle("#s8",48.95,2.63);
+showSubtitle("#s9",51.67,7.89);
+showSubtitle("#s10",61.56,6.04);
+showSubtitle("#s11",67.70,7.53);
+showSubtitle("#s12",75.48,2.63);
+showSubtitle("#s13",78.20,6.93);
+showSubtitle("#s14",86.23,5.18);
+showSubtitle("#s15",93.01,5.10);
+
+tl.to({},{duration:0.001},99.209);
+
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+let audioContext = null;
+let soundsScheduled = false;
+
+function getAudioContext(){
+  if(!AudioContextClass) return null;
+  if(!audioContext) audioContext = new AudioContextClass();
+  return audioContext;
+}
+
+function tone(frequency,delay,duration,volume,type){
+  const context = getAudioContext();
+  if(!context) return;
+  const start = context.currentTime + delay;
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = type || "sine";
+  oscillator.frequency.value = frequency;
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  oscillator.start(start);
+  oscillator.stop(start+duration+0.04);
+}
+
+function whoosh(delay,volume){
+  const context = getAudioContext();
+  if(!context) return;
+  const duration = 0.5;
+  const start = context.currentTime + delay;
+  const buffer = context.createBuffer(1,Math.floor(context.sampleRate*duration),context.sampleRate);
+  const data = buffer.getChannelData(0);
+  let seed = 48271;
+  for(let index=0;index<data.length;index++){
+    seed = (seed*16807)%2147483647;
+    const noise = (seed/2147483647)*2-1;
+    const progress = index/data.length;
+    data[index] = noise*Math.sin(Math.PI*progress)*(volume||0.08);
+  }
+  const source = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  source.buffer = buffer;
+  filter.type = "bandpass";
+  filter.frequency.value = 900;
+  filter.Q.value = 0.8;
+  gain.gain.value = 0.7;
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(context.destination);
+  source.start(start);
+  source.stop(start+duration);
+}
+
+function tick(delay){tone(1150,delay,0.06,0.034,"square");}
+function pop(delay){tone(440,delay,0.12,0.037,"sine");tone(660,delay+0.04,0.14,0.025,"sine");}
+function clockBeat(delay){tone(880,delay,0.09,0.044,"triangle");tone(440,delay+0.02,0.1,0.029,"sine");}
+function correctChime(delay){tone(660,delay,0.42,0.049,"sine");tone(880,delay+0.07,0.46,0.041,"sine");tone(1320,delay+0.14,0.54,0.029,"sine");}
+function finalChime(delay){tone(740,delay,0.5,0.05,"sine");tone(990,delay+0.06,0.55,0.04,"sine");tone(1320,delay+0.12,0.62,0.028,"sine");}
+
+function ambience(delay,duration){
+  const context = getAudioContext();
+  if(!context) return;
+  const start = context.currentTime + delay;
+  const oscillatorA = context.createOscillator();
+  const oscillatorB = context.createOscillator();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
+  oscillatorA.type = "sine";
+  oscillatorA.frequency.value = 54;
+  oscillatorB.type = "sine";
+  oscillatorB.frequency.value = 82;
+  filter.type = "lowpass";
+  filter.frequency.value = 240;
+  oscillatorA.connect(filter);
+  oscillatorB.connect(filter);
+  filter.connect(gain);
+  gain.connect(context.destination);
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.linearRampToValueAtTime(0.011,start+2);
+  gain.gain.setValueAtTime(0.011,start+duration-2);
+  gain.gain.linearRampToValueAtTime(0.0001,start+duration);
+  oscillatorA.start(start);
+  oscillatorB.start(start);
+  oscillatorA.stop(start+duration);
+  oscillatorB.stop(start+duration);
+}
+
+function scheduleQuestionSounds(qStart,optionStarts,countTimes,revealAt){
+  whoosh(qStart,0.085);
+  pop(qStart+0.55);
+  optionStarts.forEach(function(time){tick(time-0.12);});
+  countTimes.forEach(function(time){clockBeat(time);});
+  correctChime(revealAt+0.18);
+}
+
+function scheduleSounds(){
+  if(soundsScheduled) return;
+  soundsScheduled = true;
+
+  ambience(0,99.21);
+  whoosh(0.18,0.09);
+  pop(1.6);
+
+  scheduleQuestionSounds(8.29,[16.31,17.92,19.51,21.34],[22.75,23.58,24.31],25.38);
+  scheduleQuestionSounds(34.27,[40.43,42.16,44.30,46.99],[48.95,49.77,50.50],51.57);
+  scheduleQuestionSounds(60.41,[67.83,70.01,72.10,73.84],[75.47,76.30,77.03],78.10);
+
+  whoosh(85.98,0.085);
+  pop(86.58);
+  pop(86.88);
+  pop(87.18);
+  finalChime(92.71);
+}
+
+if(typeof window.__registerTimeline !== "function"){
+  window.__registerTimeline = function(timeline){
+    window.addEventListener("load",function(){
+      const voiceover = document.getElementById("voiceover");
+      timeline.pause(0);
+      timeline.play(0);
+
+      if(voiceover){
+        voiceover.currentTime = 0;
+        const playback = voiceover.play();
+        if(playback && typeof playback.catch === "function"){
+          playback.catch(function(){
+            console.log("Automatic audio was blocked by the browser. HyperFrames will still render voiceover.mp3.");
+          });
+        }
+      }
+
+      try{
+        const context = getAudioContext();
+        if(context && context.state === "suspended"){
+          context.resume().then(scheduleSounds).catch(function(){});
+        }else{
+          scheduleSounds();
+        }
+      }catch(error){}
+    });
+  };
+}
+
+window.__registerTimeline(tl);
+</script>
+</body>
+</html>
