@@ -1,0 +1,252 @@
+{
+ "t1": 0.35,
+ "hook_end": 7.571999999999999,
+ "TOTAL": 211.48,
+ "qs": [
+  {
+   "n": 1,
+   "q": {
+    "topic": "CHOKING",
+    "img": "q1_choking.jpg",
+    "alt": "Bystander about to give back blows to a choking adult at a dinner table",
+    "correct": "b",
+    "ans_text": "B. Back blows, then abdominal thrusts",
+    "why": "Five firm back blows between the shoulder blades. Call 911 if it doesn't clear."
+   },
+   "qStart": 7.571999999999999,
+   "tQ": 8.722,
+   "tO": 15.604,
+   "tC": 25.970000000000002,
+   "reveal": 28.598000000000003,
+   "end": 39.044000000000004,
+   "letters": {
+    "a": 15.73,
+    "b": 17.56,
+    "c": 20.55,
+    "d": 22.9
+   },
+   "counts": [
+    26.02,
+    26.9,
+    27.57
+   ],
+   "segs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "d": [
+    6.432,
+    9.816,
+    2.328,
+    9.096
+   ]
+  },
+  {
+   "n": 2,
+   "q": {
+    "topic": "STROKE",
+    "img": "q2_stroke.jpg",
+    "alt": "Family supporting an elderly man who suddenly cannot stand unaided",
+    "correct": "c",
+    "ans_text": "C. Call 911 and note the time",
+    "why": "Stroke care is time-dependent. Nothing to eat or drink."
+   },
+   "qStart": 39.044000000000004,
+   "tQ": 40.194,
+   "tO": 46.90800000000001,
+   "tC": 56.842000000000006,
+   "reveal": 59.494,
+   "end": 69.82,
+   "letters": {
+    "a": 47.04,
+    "b": 48.91,
+    "c": 51.38,
+    "d": 54.31
+   },
+   "counts": [
+    56.89,
+    57.74,
+    58.43
+   ],
+   "segs": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "d": [
+    6.264,
+    9.384,
+    2.352,
+    8.976
+   ]
+  },
+  {
+   "n": 3,
+   "q": {
+    "topic": "SEIZURE",
+    "img": "q3_seizure.jpg",
+    "alt": "Bystander helping a person lying on the ground after a seizure",
+    "correct": "a",
+    "ans_text": "A. Time it, protect, then side position",
+    "why": "Never restrain or put anything in the mouth. Call 911 if over 5 minutes."
+   },
+   "qStart": 69.82,
+   "tQ": 70.97,
+   "tO": 76.84400000000001,
+   "tC": 87.138,
+   "reveal": 89.766,
+   "end": 103.38,
+   "letters": {
+    "a": 76.98,
+    "b": 81.05,
+    "c": 82.54,
+    "d": 84.26
+   },
+   "counts": [
+    87.19,
+    88.07,
+    88.75
+   ],
+   "segs": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "d": [
+    5.424,
+    9.744,
+    2.328,
+    12.264
+   ]
+  },
+  {
+   "n": 4,
+   "q": {
+    "topic": "SCALD BURN",
+    "img": "q4_burn.jpg",
+    "alt": "Hand cooled under running water after a scald burn",
+    "correct": "d",
+    "ans_text": "D. Cool running water, 20 minutes",
+    "why": "Never ice, butter, or toothpaste. Never pop blisters."
+   },
+   "qStart": 103.38,
+   "tQ": 104.53,
+   "tO": 110.956,
+   "tC": 120.794,
+   "reveal": 123.374,
+   "end": 134.516,
+   "letters": {
+    "a": 111.09,
+    "b": 113.26,
+    "c": 115.02,
+    "d": 117.4
+   },
+   "counts": [
+    120.84,
+    121.69,
+    122.36
+   ],
+   "segs": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "d": [
+    5.976,
+    9.288,
+    2.28,
+    9.792
+   ]
+  },
+  {
+   "n": 5,
+   "q": {
+    "topic": "NOSEBLEED",
+    "img": "q5_nosebleed.jpg",
+    "alt": "Tissues and towel used during a heavy nosebleed",
+    "correct": "b",
+    "ans_text": "B. Lean forward and pinch 10 minutes",
+    "why": "Tilting back sends blood down the throat."
+   },
+   "qStart": 134.516,
+   "tQ": 135.666,
+   "tO": 140.31599999999997,
+   "tC": 152.09799999999998,
+   "reveal": 154.702,
+   "end": 165.48399999999998,
+   "letters": {
+    "a": 140.43,
+    "b": 142.34,
+    "c": 146.1,
+    "d": 148.83
+   },
+   "counts": [
+    152.2,
+    152.98,
+    153.67
+   ],
+   "segs": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "d": [
+    4.2,
+    11.232,
+    2.304,
+    9.432
+   ]
+  },
+  {
+   "n": 6,
+   "q": {
+    "topic": "OVERDOSE",
+    "img": "q6_overdose.jpg",
+    "alt": "Smartphone dialing 911 during an opioid overdose emergency",
+    "correct": "c",
+    "ans_text": "C. Naloxone, call 911, rescue breaths",
+    "why": "Slow breathing is what kills. Check naloxone availability."
+   },
+   "qStart": 165.48399999999998,
+   "tQ": 166.634,
+   "tO": 175.24399999999997,
+   "tC": 185.01,
+   "reveal": 187.686,
+   "end": 197.292,
+   "letters": {
+    "a": 175.38,
+    "b": 176.99,
+    "c": 179.12,
+    "d": 182.74
+   },
+   "counts": [
+    185.06,
+    185.88,
+    186.61
+   ],
+   "segs": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "d": [
+    8.16,
+    9.216,
+    2.376,
+    8.256
+   ]
+  }
+ ],
+ "score_start": 197.292,
+ "t26": 197.542,
+ "score_end": 204.97799999999998,
+ "outro_start": 204.97799999999998,
+ "t27": 205.278
+}
