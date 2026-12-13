@@ -7,7 +7,9 @@ timing inputs required.
 
 ## Deliverables
 
-- **`index.html`** — the complete reel (open with the hyperframes renderer; auto-plays `assets/voiceover.mp3`, Web Audio SFX, GSAP timeline).
+- **`MedMind_Daily_Episode_04_Emergency_Quiz_3.mp4`** — final rendered video: 3:31.5, 1080×1920, 30 fps, H.264 High + AAC 160k, voiceover + synthesized SFX/music bed, QC contact sheet in `qc_sheet_ep04.jpg`.
+- **`index.html`** — the complete editable reel (hyperframes renderer or any browser; auto-plays `assets/voiceover.mp3`, Web Audio SFX, GSAP timeline).
+- `build_video.py` + `render_frames.py` — full local re-render pipeline (headless Chromium frame capture → SFX synthesis → ffmpeg encode).
 - `assets/voiceover.mp3` — generated voiceover: **en-US-Ava (female, US, expressive, +10% rate)**, 44.1 kHz, 192 kbps, 212.8 s.
 - `assets/` — 6 question photos (Pexels free license), logos.
 - `reference_quiz2.html` — Emergency Quiz 2 reel kept as the format reference.
