@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedMind Daily | Beat the Clock</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#F5EFE3; --ink:#171310; --red:#E23B3B; --green:#1E8E5A; --amber:#F2B33D;
+}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);
+  font-family:'Inter',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+.cross-bg{position:absolute;font-size:520px;line-height:1;color:var(--red);opacity:0.07;
+  font-weight:900;user-select:none}
+.cb1{top:-120px;right:-90px}.cb2{bottom:-140px;left:-110px}
+.clip{position:absolute;inset:0;opacity:0;visibility:hidden}
+.watermark{position:absolute;top:46px;left:50px;width:150px;height:150px;object-fit:contain;
+  border:4px solid var(--ink);border-radius:26px;background:#fff;padding:8px;z-index:5;
+  box-shadow:8px 8px 0 var(--ink)}
+/* hook */
+.hook-shell{position:absolute;top:340px;left:80px;right:80px;text-align:center}
+.hook-badge{display:inline-block;background:var(--red);color:#fff;font-weight:900;
+  font-size:44px;letter-spacing:4px;padding:20px 44px;border:5px solid var(--ink);
+  border-radius:20px;box-shadow:12px 12px 0 var(--ink);transform:rotate(-2deg)}
+.hook-shell h1{font-size:150px;font-weight:900;line-height:1.02;margin-top:70px;letter-spacing:-3px}
+.hook-shell h1 .dot{color:var(--red)}
+.hook-sub{font-size:52px;font-weight:800;margin-top:44px;line-height:1.25}
+.hook-strip{display:inline-block;background:var(--ink);color:#fff;font-weight:900;font-size:40px;
+  letter-spacing:3px;padding:22px 40px;border-radius:16px;margin-top:60px;transform:rotate(1.5deg)}
+/* question scene */
+.qtop{position:absolute;top:64px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center}
+.chip{font-weight:900;font-size:30px;letter-spacing:2px;padding:16px 28px;border-radius:14px;
+  border:4px solid var(--ink);background:#fff;box-shadow:7px 7px 0 var(--ink)}
+.chip.score{background:var(--amber)}
+.chip .n{color:var(--ink)}
+.qtitle{position:absolute;top:210px;left:70px;right:70px;font-size:72px;font-weight:900;
+  line-height:1.12;letter-spacing:-1px}
+.qtitle .hl{color:var(--red)}
+.qtitle .under{display:inline-block;width:180px;height:14px;background:var(--red);
+  border-radius:7px;margin-top:10px}
+.photo-card{position:absolute;top:520px;left:110px;width:860px;height:600px;border:6px solid var(--ink);
+  border-radius:24px;overflow:hidden;background:#fff;box-shadow:16px 16px 0 var(--ink);
+  transform:rotate(-1.5deg)}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+.watch{position:absolute;top:470px;right:48px;width:250px;height:250px;z-index:6}
+.watch .face{position:absolute;inset:0;border-radius:50%;background:#fff;border:7px solid var(--ink);
+  box-shadow:10px 10px 0 rgba(23,19,16,0.9)}
+.watch svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.watch .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:86px;font-weight:900;color:var(--ink)}
+.watch .lbl{position:absolute;left:50%;transform:translateX(-50%);top:26px;font-size:20px;
+  font-weight:900;letter-spacing:2px;color:var(--red)}
+.opts{position:absolute;left:70px;right:70px;top:1170px;display:flex;flex-direction:column;gap:20px}
+.opt{display:flex;align-items:center;gap:24px;background:#fff;border:4px solid var(--ink);
+  border-radius:16px;padding:16px 24px;box-shadow:8px 8px 0 var(--ink);min-height:96px}
+.opt .lchip{width:66px;height:66px;border-radius:14px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;flex:none}
+.opt .otext{font-size:33px;font-weight:800;line-height:1.15}
+.opt.dim{opacity:0.35}
+.opt.right{background:var(--green);border-color:var(--green)}
+.opt.right .otext,.opt.right .lchip{color:#fff}
+.opt.right .lchip{background:#fff;color:var(--green)}
+.ansbar{position:absolute;bottom:56px;left:70px;right:70px;background:var(--ink);color:#fff;
+  border-radius:16px;padding:20px 30px;font-size:33px;font-weight:800;line-height:1.2;text-align:center;
+  box-shadow:10px 10px 0 rgba(226,59,59,0.9);opacity:0}
+.ansbar .ab-label{color:var(--amber);font-weight:900;margin-right:14px}
+.stamp{position:absolute;top:640px;left:50%;z-index:8;font-size:74px;font-weight:900;color:var(--green);
+  border:9px solid var(--green);border-radius:20px;padding:20px 46px;background:rgba(255,255,255,0.88);
+  transform:translateX(-50%) rotate(-9deg);letter-spacing:2px;opacity:0;white-space:nowrap}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none}
+.conf{position:absolute;top:760px;left:50%;width:0;height:0;z-index:8;pointer-events:none}
+.conf i{position:absolute;width:22px;height:14px;border-radius:4px;opacity:0;display:block}
+/* score */
+.score-shell{position:absolute;top:300px;left:80px;right:80px;text-align:center}
+.score-shell h1{font-size:130px;font-weight:900;letter-spacing:-2px}
+.score-shell h1 .dot{color:var(--red)}
+.score-sub{font-size:52px;font-weight:800;margin-top:30px}
+.score-grid{display:flex;gap:28px;margin-top:80px}
+.score-card{flex:1;background:#fff;border:5px solid var(--ink);border-radius:20px;
+  box-shadow:10px 10px 0 var(--ink);padding:36px 20px;transform:rotate(-1deg)}
+.score-card:nth-child(2){transform:rotate(1.2deg)}
+.score-card strong{display:block;font-size:56px;font-weight:900;color:var(--red);margin-bottom:14px}
+.score-card:nth-child(3) strong{color:var(--green)}
+.score-card span{font-size:27px;font-weight:700;line-height:1.3;display:block}
+.score-cta{margin-top:80px;background:var(--ink);color:#fff;border-radius:20px;padding:34px;
+  font-size:40px;font-weight:900;letter-spacing:1px;box-shadow:12px 12px 0 var(--red)}
+.score-cta p{font-size:30px;font-weight:700;color:#cfc8bb;margin-top:14px}
+/* outro */
+.outro-card{position:absolute;top:520px;left:50%;transform:translateX(-50%) rotate(2deg);
+  width:420px;height:420px;border:6px solid var(--ink);border-radius:30px;background:#fff;
+  box-shadow:16px 16px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.outro-card img{width:78%;height:78%;object-fit:contain}
+.outro-copy{position:absolute;top:1030px;left:80px;right:80px;text-align:center}
+.outro-copy h2{font-size:86px;font-weight:900;letter-spacing:-2px}
+.outro-copy h2 .dot{color:var(--red)}
+.outro-copy p{font-size:42px;font-weight:700;margin-top:26px;color:#5b5348}
+.follow-btn{position:absolute;top:1330px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+  background:var(--red);color:#fff;font-weight:900;font-size:44px;letter-spacing:3px;
+  padding:30px 60px;border-radius:20px;border:5px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+/* subtitles */
+.subtitle-layer{position:absolute;inset:0;z-index:20;pointer-events:none}
+.subtitle{position:absolute;bottom:170px;left:50%;transform:translateX(-50%);max-width:920px;
+  background:rgba(23,19,16,0.93);color:#fff;font-size:34px;font-weight:700;line-height:1.35;
+  padding:22px 34px;border-radius:16px;text-align:center;opacity:0}
+.subtitle .aqua{color:var(--amber)}
+.subtitle .green{color:#5fe0a8}
+/* start overlay */
+#start-overlay{position:absolute;inset:0;background:var(--ink);z-index:50;display:flex;
+  align-items:center;justify-content:center;flex-direction:column;gap:30px;cursor:pointer}
+#start-overlay .play{width:150px;height:150px;border-radius:50%;background:var(--red);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(226,59,59,0.3)}
+#start-overlay .play:after{content:'';border-left:44px solid #fff;border-top:27px solid transparent;
+  border-bottom:27px solid transparent;margin-left:12px}
+#start-overlay span{color:#fff;font-size:36px;font-weight:800;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="scene-hook" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="hook-shell">
+    <div class="hook-badge">EMERGENCY QUIZ 5</div>
+    <h1>BEAT THE<br>CLOCK<span class="dot">.</span></h1>
+    <div class="hook-sub">4 emergencies. 10 seconds each.</div>
+    <div class="hook-strip">MOST PEOPLE FREEZE ON THE LAST ONE</div>
+  </div>
+</div>
+<div id="scene-q1" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="qtop">
+    <div class="chip left">1/4 &middot; ASTHMA ATTACK</div>
+    <div class="chip score"><span class="n">SCORE 0/4</span></div>
+  </div>
+  <div class="qtitle">An asthma attack.<br><span class="hl">No inhaler.</span> What first?<span class="under"></span></div>
+  <div class="photo-card"><img src="assets/q1_asthma.jpg" alt="Man using an asthma inhaler"></div>
+  <div class="watch">
+    <div class="face"></div>
+    <svg viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="105" fill="none" stroke="#F0E8DA" stroke-width="16"/>
+      <circle class="arc" cx="125" cy="125" r="105" fill="none" stroke="#E23B3B" stroke-width="16"
+        stroke-linecap="round" stroke-dasharray="659.7" stroke-dashoffset="0"/>
+    </svg>
+    <div class="lbl">SEC</div>
+    <div class="num">10</div>
+  </div>
+  <div class="opts">
+      <div class="opt" id="opt-a"><div class="lchip">A</div><div class="otext">Coffee to open airways</div></div>
+      <div class="opt" id="opt-b"><div class="lchip">B</div><div class="otext">Sit upright, keep them calm</div></div>
+      <div class="opt" id="opt-c"><div class="lchip">C</div><div class="otext">Lie them down flat</div></div>
+      <div class="opt" id="opt-d"><div class="lchip">D</div><div class="otext">Cold water on the face</div></div>
+  </div>
+  <div class="stamp">SAVED &#10004;</div>
+  <div class="conf"><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i></div>
+  <div class="flash"></div>
+  <div class="ansbar"><span class="ab-label">&#10004; CORRECT:</span>B &mdash; Sit upright, keep calm</div>
+</div>
+<div id="scene-q2" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="qtop">
+    <div class="chip left">2/4 &middot; SNAKE BITE</div>
+    <div class="chip score"><span class="n">SCORE 0/4</span></div>
+  </div>
+  <div class="qtitle">A <span class="hl">snake bite</span> on the leg.<br>Right move?<span class="under"></span></div>
+  <div class="photo-card"><img src="assets/q2_snake.jpg" alt="Cobra with raised hood"></div>
+  <div class="watch">
+    <div class="face"></div>
+    <svg viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="105" fill="none" stroke="#F0E8DA" stroke-width="16"/>
+      <circle class="arc" cx="125" cy="125" r="105" fill="none" stroke="#E23B3B" stroke-width="16"
+        stroke-linecap="round" stroke-dasharray="659.7" stroke-dashoffset="0"/>
+    </svg>
+    <div class="lbl">SEC</div>
+    <div class="num">10</div>
+  </div>
+  <div class="opts">
+      <div class="opt" id="opt-a"><div class="lchip">A</div><div class="otext">Cut and suck out the venom</div></div>
+      <div class="opt" id="opt-b"><div class="lchip">B</div><div class="otext">Ice the bite</div></div>
+      <div class="opt" id="opt-c"><div class="lchip">C</div><div class="otext">Leg still and low, get help</div></div>
+      <div class="opt" id="opt-d"><div class="lchip">D</div><div class="otext">Run for help fast</div></div>
+  </div>
+  <div class="stamp">SAVED &#10004;</div>
+  <div class="conf"><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i></div>
+  <div class="flash"></div>
+  <div class="ansbar"><span class="ab-label">&#10004; CORRECT:</span>C &mdash; Leg still, below the heart</div>
+</div>
+<div id="scene-q3" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="qtop">
+    <div class="chip left">3/4 &middot; POISON SWALLOWED</div>
+    <div class="chip score"><span class="n">SCORE 0/4</span></div>
+  </div>
+  <div class="qtitle">A child swallowed a<br><span class="hl">cleaning product.</span> First?<span class="under"></span></div>
+  <div class="photo-card"><img src="assets/q3_poison.jpg" alt="Colorful cleaning product bottles"></div>
+  <div class="watch">
+    <div class="face"></div>
+    <svg viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="105" fill="none" stroke="#F0E8DA" stroke-width="16"/>
+      <circle class="arc" cx="125" cy="125" r="105" fill="none" stroke="#E23B3B" stroke-width="16"
+        stroke-linecap="round" stroke-dasharray="659.7" stroke-dashoffset="0"/>
+    </svg>
+    <div class="lbl">SEC</div>
+    <div class="num">10</div>
+  </div>
+  <div class="opts">
+      <div class="opt" id="opt-a"><div class="lchip">A</div><div class="otext">Call Poison Control right away</div></div>
+      <div class="opt" id="opt-b"><div class="lchip">B</div><div class="otext">Make them vomit</div></div>
+      <div class="opt" id="opt-c"><div class="lchip">C</div><div class="otext">Give milk</div></div>
+      <div class="opt" id="opt-d"><div class="lchip">D</div><div class="otext">Water to dilute it</div></div>
+  </div>
+  <div class="stamp">SAVED &#10004;</div>
+  <div class="conf"><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i></div>
+  <div class="flash"></div>
+  <div class="ansbar"><span class="ab-label">&#10004; CORRECT:</span>A &mdash; Call Poison Control</div>
+</div>
+<div id="scene-q4" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="qtop">
+    <div class="chip left">4/4 &middot; ABOUT TO FAINT</div>
+    <div class="chip score"><span class="n">SCORE 0/4</span></div>
+  </div>
+  <div class="qtitle">Pale, sweaty, about to<br><span class="hl">pass out.</span> What do you do?<span class="under"></span></div>
+  <div class="photo-card"><img src="assets/q4_faint.jpg" alt="Woman looking dizzy and unwell"></div>
+  <div class="watch">
+    <div class="face"></div>
+    <svg viewBox="0 0 250 250">
+      <circle cx="125" cy="125" r="105" fill="none" stroke="#F0E8DA" stroke-width="16"/>
+      <circle class="arc" cx="125" cy="125" r="105" fill="none" stroke="#E23B3B" stroke-width="16"
+        stroke-linecap="round" stroke-dasharray="659.7" stroke-dashoffset="0"/>
+    </svg>
+    <div class="lbl">SEC</div>
+    <div class="num">10</div>
+  </div>
+  <div class="opts">
+      <div class="opt" id="opt-a"><div class="lchip">A</div><div class="otext">Water while standing</div></div>
+      <div class="opt" id="opt-b"><div class="lchip">B</div><div class="otext">Slap the cheeks</div></div>
+      <div class="opt" id="opt-c"><div class="lchip">C</div><div class="otext">Walk them around</div></div>
+      <div class="opt" id="opt-d"><div class="lchip">D</div><div class="otext">Head between knees / legs up</div></div>
+  </div>
+  <div class="stamp">SAVED &#10004;</div>
+  <div class="conf"><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i><i style="background:#1E8E5A"></i><i style="background:#F2B33D"></i><i style="background:#171310"></i><i style="background:#ffffff"></i><i style="background:#E23B3B"></i></div>
+  <div class="flash"></div>
+  <div class="ansbar"><span class="ab-label">&#10004; CORRECT:</span>D &mdash; Legs up, head down</div>
+</div>
+<div id="scene-score" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <img class="watermark" src="assets/logo-transparent.png" alt="MedMind Daily">
+  <div class="score-shell">
+    <h1>TIME'S UP<span class="dot">.</span></h1>
+    <div class="score-sub">How many did you save?</div>
+    <div class="score-grid">
+      <div class="score-card"><strong>0 &ndash; 1</strong><span>Worth a refresher. Save this reel.</span></div>
+      <div class="score-card"><strong>2 &ndash; 3</strong><span>Solid instincts. Keep building.</span></div>
+      <div class="score-card"><strong>4</strong><span>Perfect. Share it with someone.</span></div>
+    </div>
+    <div class="score-cta">COMMENT YOUR SCORE OUT OF 4
+      <p>Then follow for the next round.</p>
+    </div>
+  </div>
+</div>
+<div id="scene-outro" class="clip">
+  <div class="cross-bg cb1">+</div><div class="cross-bg cb2">+</div>
+  <div class="outro-card"><img src="assets/logo.jpg" alt="MedMind Daily"></div>
+  <div class="outro-copy">
+    <h2>Healthcare explained <span class="dot">simply.</span></h2>
+    <p>Know the warning signs. Protect your health.</p>
+  </div>
+  <div class="follow-btn">FOLLOW MEDMIND DAILY</div>
+</div>
+
+<div class="subtitle-layer">
+  <div class="subtitle" id="s1">Beat the Clock! Four emergencies. Ten seconds each. <span class="aqua">Keep score.</span></div>
+  <div class="subtitle" id="s2">Emergency one. An asthma attack, and the inhaler is gone. What do you do first?</div>
+  <div class="subtitle" id="s3">A. Coffee. B. Sit upright, keep calm. C. Lie them flat. D. Cold water.</div>
+  <div class="subtitle" id="s4">Ten seconds. What’s your call?</div>
+  <div class="subtitle" id="s5">The answer is <span class="green">B.</span> Upright opens the chest. Lying flat makes it worse. No improvement, call 911.</div>
+  <div class="subtitle" id="s6">Emergency two. A snake bite on the leg. What’s the right move?</div>
+  <div class="subtitle" id="s7">A. Cut and suck. B. Ice it. C. Leg still and low, get help. D. Run.</div>
+  <div class="subtitle" id="s8">Ten seconds. What’s your call?</div>
+  <div class="subtitle" id="s9">The answer is <span class="green">C.</span> Movement pumps venom. Keep it still, below the heart, call 911.</div>
+  <div class="subtitle" id="s10">Emergency three. A child swallowed a cleaning product and is conscious. First move?</div>
+  <div class="subtitle" id="s11">A. Poison Control. B. Make them vomit. C. Milk. D. Water.</div>
+  <div class="subtitle" id="s12">Ten seconds. What’s your call?</div>
+  <div class="subtitle" id="s13">The answer is <span class="green">A.</span> Never induce vomiting, it burns twice. Call first.</div>
+  <div class="subtitle" id="s14">Emergency four. Pale, sweaty, about to pass out. What do you do?</div>
+  <div class="subtitle" id="s15">A. Water standing. B. Slap the cheeks. C. Walk them. D. Head down, legs up.</div>
+  <div class="subtitle" id="s16">Ten seconds. What’s your call?</div>
+  <div class="subtitle" id="s17">The answer is <span class="green">D.</span> Legs up sends blood back to the brain. Falling is the danger.</div>
+  <div class="subtitle" id="s18">Time’s up! <span class="aqua">Comment your score out of four,</span> and follow for the next round.</div>
+  <div class="subtitle" id="s19">Healthcare explained <span class="aqua">simply.</span> Know the warning signs.</div>
+</div>
+
+<div id="start-overlay"><div class="play"></div><span>TAP TO START &middot; SOUND ON</span></div>
+</div>
+<audio id="voiceover" src="assets/voiceover.mp3" preload="auto"></audio>
+<script>
+const SCHED = {"t1": 0.4, "hook": {"t1": 0.4, "end": 8.92}, "qs": [{"qStart": 8.92, "tQ": 9.82, "tO": 17.472, "tC": 26.2, "drain": 3.952, "reveal": 30.052, "end": 38.476, "letters": {"a": 17.59, "b": 19.0, "c": 21.5, "d": 23.61}, "correct": "b"}, {"qStart": 38.476, "tQ": 39.376, "tO": 44.556, "tC": 53.788, "drain": 3.856, "reveal": 57.544, "end": 65.872, "letters": {"a": 44.69, "b": 46.89, "c": 48.4, "d": 51.66}, "correct": "c"}, {"qStart": 65.872, "tQ": 66.772, "tO": 73.104, "tC": 80.968, "drain": 4.0, "reveal": 84.86800000000001, "end": 92.644, "letters": {"a": 73.24, "b": 75.8, "c": 77.77, "d": 78.72}, "correct": "a"}, {"qStart": 92.644, "tQ": 93.54400000000001, "tO": 98.89200000000001, "tC": 108.46000000000001, "drain": 3.928, "reveal": 112.28800000000001, "end": 118.96000000000001, "letters": {"a": 99.02, "b": 101.29, "c": 103.43, "d": 105.34}, "correct": "d"}], "score": {"start": 118.96000000000001, "t18": 119.26, "end": 126.932}, "outro": {"start": 126.932, "t19": 127.232}, "TOTAL": 133.31, "subs": [[0.4, 7.67], [9.82, 7.5], [17.47, 8.68], [26.25, 2.6], [30.15, 7.62], [39.38, 5.03], [44.56, 9.18], [53.84, 2.51], [57.64, 7.53], [66.77, 6.18], [73.1, 7.81], [81.02, 2.65], [84.97, 6.98], [93.54, 5.2], [98.89, 9.52], [108.51, 2.58], [112.39, 5.87], [119.26, 6.47], [127.23, 5.08]]};
+const tl = gsap.timeline({paused:true});
+if (window.__registerTimeline) window.__registerTimeline(tl);
+
+/* ---------- audio ---------- */
+let actx = null, vo = null;
+function initAudio(){
+  try{
+    actx = new (window.AudioContext||window.webkitAudioContext)();
+    vo = document.getElementById('voiceover');
+  }catch(e){}
+}
+function env(vol,dur,att=0.008){
+  const n = Math.max(1,Math.floor(att*actx.sampleRate));
+  const N = Math.floor(dur*actx.sampleRate);
+  const g = new Float32Array(N);
+  for(let i=0;i<N;i++) g[i]=vol*Math.exp(-4.5*i/N);
+  for(let i=0;i<n;i++) g[i]=vol*(i/n);
+  return g;
+}
+function tone(freq,dur,vol,type='sine',slide=0){
+  if(!actx) return;
+  const N=Math.floor(dur*actx.sampleRate), buf=actx.createBuffer(1,N,actx.sampleRate), d=buf.getChannelData(0);
+  const e=env(vol,dur);
+  for(let i=0;i<N;i++){
+    const t=i/actx.sampleRate, f=freq+slide*(t/dur);
+    let s=Math.sin(2*Math.PI*f*t);
+    if(type==='square') s=Math.sign(s);
+    else if(type==='tri') s=2*Math.abs(2*((f*t)%1)-1)-1;
+    d[i]=s*e[i];
+  }
+  const src=actx.createBufferSource(); src.buffer=buf; src.connect(actx.destination); src.start();
+}
+function noise(dur,vol,fc=900){
+  if(!actx) return;
+  const N=Math.floor(dur*actx.sampleRate), buf=actx.createBuffer(1,N,actx.sampleRate), d=buf.getChannelData(0);
+  const e=env(vol,dur);
+  let last=0;
+  for(let i=0;i<N;i++){ const w=Math.random()*2-1; last=0.6*last+0.4*w; d[i]=last*e[i]; }
+  const src=actx.createBufferSource(); src.buffer=buf;
+  const flt=actx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=fc;
+  src.connect(flt); flt.connect(actx.destination); src.start();
+}
+const sfx = {
+  whoosh:()=>noise(0.45,0.28,700),
+  slam:()=>{tone(150,0.16,0.5,'tri',-60);noise(0.08,0.2,300);},
+  tick:()=>tone(1250,0.05,0.16,'square'),
+  alarm:()=>{tone(660,0.22,0.34,'square');tone(660,0.22,0.34,'square');tone(520,0.3,0.3,'square');},
+  stamp:()=>{tone(90,0.22,0.7,'sine',-30);noise(0.1,0.3,240);},
+  pop:()=>{tone(520,0.1,0.24,'sine',300);noise(0.06,0.14,1200);},
+  chime:()=>{tone(660,0.4,0.3);tone(880,0.45,0.24);tone(1320,0.5,0.16);},
+  final:()=>{tone(740,0.5,0.3);tone(990,0.55,0.22);tone(1320,0.6,0.16);}
+};
+function at(name,t){ tl.call(()=>{ if(actx) sfx[name](); }, null, t); }
+
+/* ---------- helpers ---------- */
+function showScene(sel,start,dur){
+  tl.fromTo(sel,{autoAlpha:0},{autoAlpha:1,duration:0.3},start);
+  tl.to(sel,{autoAlpha:0,duration:0.25},start+dur-0.25);
+}
+function showSubtitle(sel,start,dur){
+  tl.fromTo(sel,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:0.3},start);
+  tl.to(sel,{autoAlpha:0,duration:0.25},start+dur-0.25);
+}
+function burst(sel,t){
+  const root=document.querySelector(sel);
+  const pieces=root.querySelectorAll('i');
+  pieces.forEach((p,k)=>{
+    const ang=(k/pieces.length)*Math.PI*2 + (k%3)*0.2;
+    const dist=180+((k*53)%160);
+    tl.fromTo(p,{x:0,y:0,autoAlpha:1,rotation:0},
+      {x:Math.cos(ang)*dist,y:Math.sin(ang)*dist-80,rotation:(k%2?1:-1)*(220+((k*37)%180)),
+       autoAlpha:0,duration:1.15,ease:'power2.out'},t);
+  });
+}
+
+/* ---------- hook ---------- */
+const H=SCHED.hook;
+showScene('#scene-hook',0,H.end);
+tl.fromTo('#scene-hook .hook-badge',{scale:0,rotation:-14},{scale:1,rotation:-2,duration:0.55,ease:'back.out(2)'},H.t1);
+tl.fromTo('#scene-hook h1',{y:-90,autoAlpha:0},{y:0,autoAlpha:1,duration:0.6,ease:'back.out(1.4)'},H.t1+0.35);
+tl.fromTo('#scene-hook .hook-sub',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.5,ease:'power3.out'},H.t1+0.75);
+tl.fromTo('#scene-hook .hook-strip',{scale:0.4,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(1.8)'},H.t1+1.1);
+at('whoosh',0.1); at('slam',H.t1); at('pop',H.t1+0.75); at('stamp',H.t1+1.1);
+
+/* ---------- questions ---------- */
+SCHED.qs.forEach((q,qi)=>{
+  const s='#scene-q'+(qi+1);
+  showScene(s,q.qStart,q.end-q.qStart);
+  at('whoosh',q.qStart);
+  tl.fromTo(s+' .chip.left',{x:-70,autoAlpha:0},{x:0,autoAlpha:1,duration:0.4,ease:'back.out(1.6)'},q.tQ);
+  tl.fromTo(s+' .chip.score',{x:70,autoAlpha:0},{x:0,autoAlpha:1,duration:0.4,ease:'back.out(1.6)'},q.tQ+0.1);
+  tl.fromTo(s+' .qtitle',{y:-60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.5,ease:'back.out(1.3)'},q.tQ+0.05);
+  tl.fromTo(s+' .photo-card',{y:110,autoAlpha:0,rotation:2},{y:0,autoAlpha:1,rotation:-1.5,duration:0.55,ease:'back.out(1.4)'},q.tQ+0.2);
+  at('slam',q.tQ+0.2);
+  ['a','b','c','d'].forEach((L,k)=>{
+    tl.fromTo(s+' #opt-'+L,{x:-90,autoAlpha:0,rotation:-3},
+      {x:0,autoAlpha:1,rotation:0,duration:0.45,ease:'back.out(1.8)'},q.letters[L]);
+    at('slam',q.letters[L]);
+  });
+  /* watch pops, arc drains, number counts */
+  tl.fromTo(s+' .watch',{scale:0,rotation:-30},{scale:1,rotation:0,duration:0.5,ease:'back.out(2)'},q.tC);
+  at('pop',q.tC);
+  const C=2*Math.PI*105;
+  tl.fromTo(s+' .arc',{strokeDashoffset:0},{strokeDashoffset:C,duration:q.drain,ease:'none'},q.tC);
+  const counter={v:10};
+  const numEl=s+' .num';
+  tl.to(counter,{v:0,duration:q.drain,ease:'none',
+    onUpdate:function(){ const el=document.querySelector(numEl); if(el) el.textContent=Math.ceil(counter.v); }},q.tC);
+  for(let k=1;k<=10;k++) at('tick',q.tC+q.drain*k/10 - 0.02);
+  /* alarm + rumble at zero */
+  at('alarm',q.tC+q.drain);
+  tl.to('#stage',{keyframes:[{x:-14},{x:12},{x:-9},{x:7},{x:-4},{x:0}],duration:0.45,ease:'power1.inOut'},q.tC+q.drain);
+  tl.to(s+' .watch .num',{color:'#E23B3B',duration:0.2},q.tC+q.drain);
+  /* reveal */
+  const rT=q.reveal;
+  tl.fromTo(s+' .flash',{opacity:0},{opacity:0.9,duration:0.09,ease:'power1.in'},rT);
+  tl.to(s+' .flash',{opacity:0,duration:0.22},rT+0.09);
+  tl.fromTo(s+' .stamp',{scale:2.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.4,ease:'back.out(2.2)'},rT+0.05);
+  at('stamp',rT+0.05);
+  tl.fromTo(s+' .ansbar',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45,ease:'power3.out'},rT+0.25);
+  tl.to(s+' .opt.'+q.correct,{backgroundColor:'#1E8E5A',borderColor:'#1E8E5A',duration:0.3},rT+0.1);
+  tl.to(s+' .opt.'+q.correct+' .otext',{color:'#fff',duration:0.3},rT+0.1);
+  tl.to(s+' .opt.'+q.correct+' .lchip',{backgroundColor:'#fff',color:'#1E8E5A',duration:0.3},rT+0.1);
+  ['a','b','c','d'].forEach(L=>{ if(L!==q.correct) tl.to(s+' .opt.'+L,{opacity:0.35,duration:0.3},rT+0.1); });
+  burst(s+' .conf',rT+0.12);
+  for(let k=0;k<5;k++) at('pop',rT+0.12+k*0.09);
+  at('chime',rT+0.3);
+  /* score chip update */
+  tl.call(()=>{ const el=document.querySelectorAll('.chip.score .n')[qi]; if(el) el.textContent='SCORE '+(qi+1)+'/4'; },null,rT+0.35);
+});
+
+/* ---------- score ---------- */
+const SC=SCHED.score;
+showScene('#scene-score',SC.start,SC.end-SC.start);
+at('whoosh',SC.start);
+tl.fromTo('#scene-score h1',{scale:0.4,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.55,ease:'back.out(1.9)'},SC.t18);
+tl.fromTo('#scene-score .score-sub',{y:50,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45},SC.t18+0.35);
+tl.fromTo('#scene-score .score-card',{y:120,autoAlpha:0,rotation:0},{y:0,autoAlpha:1,duration:0.55,ease:'back.out(1.6)',stagger:0.18},SC.t18+0.6);
+tl.fromTo('#scene-score .score-cta',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(1.8)'},SC.t18+1.4);
+at('stamp',SC.t18+0.6); at('pop',SC.t18+0.78); at('pop',SC.t18+0.96); at('final',SC.t18+1.4);
+
+/* ---------- outro ---------- */
+const OU=SCHED.outro;
+showScene('#scene-outro',OU.start,SCHED.TOTAL-OU.start);
+tl.fromTo('#scene-outro .outro-card',{scale:0,rotation:20},{scale:1,rotation:2,duration:0.6,ease:'back.out(1.9)'},OU.t19);
+tl.fromTo('#scene-outro .outro-copy h2',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.5},OU.t19+0.4);
+tl.fromTo('#scene-outro .outro-copy p',{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45},OU.t19+0.6);
+tl.fromTo('#scene-outro .follow-btn',{scale:0.4,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(2)'},OU.t19+0.85);
+at('pop',OU.t19+0.4); at('final',OU.t19+0.85);
+
+/* ---------- subtitles ---------- */
+SCHED.subs.forEach((sb,k)=>{
+  showSubtitle('#s'+(k+1),sb[0],sb[1]);
+});
+
+/* ---------- start overlay ---------- */
+document.getElementById('start-overlay').addEventListener('click',()=>{
+  initAudio();
+  const ov=document.getElementById('start-overlay');
+  ov.style.transition='opacity 0.3s'; ov.style.opacity='0';
+  setTimeout(()=>ov.remove(),320);
+  if(vo){ vo.currentTime=0; vo.play().catch(()=>{}); }
+  tl.play(0);
+});
+tl.to({},{duration:0.001},SCHED.TOTAL-0.001);
+</script>
+</body>
+</html>

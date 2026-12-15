@@ -1,0 +1,156 @@
+{
+ "t1": 0.4,
+ "hook_end": 8.92,
+ "TOTAL": 133.31,
+ "qs": [
+  {
+   "n": 1,
+   "q": {
+    "topic": "ASTHMA ATTACK",
+    "img": "q1_asthma.jpg",
+    "alt": "Man using an asthma inhaler",
+    "correct": "b",
+    "ans": "B &mdash; Sit upright, keep calm",
+    "why": "Upright opens the chest. Lying flat makes it worse. No improvement \u2192 911."
+   },
+   "qStart": 8.92,
+   "tQ": 9.82,
+   "tO": 17.472,
+   "tC": 26.2,
+   "drain": 3.952,
+   "reveal": 30.052,
+   "end": 38.476,
+   "letters": {
+    "a": 17.59,
+    "b": 19.0,
+    "c": 21.5,
+    "d": 23.61
+   },
+   "segs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "d": [
+    7.152,
+    8.328,
+    2.352,
+    7.224
+   ]
+  },
+  {
+   "n": 2,
+   "q": {
+    "topic": "SNAKE BITE",
+    "img": "q2_snake.jpg",
+    "alt": "Cobra with raised hood",
+    "correct": "c",
+    "ans": "C &mdash; Leg still, below the heart",
+    "why": "Movement pumps venom. Never cut, suck, or ice the bite."
+   },
+   "qStart": 38.476,
+   "tQ": 39.376,
+   "tO": 44.556,
+   "tC": 53.788,
+   "drain": 3.856,
+   "reveal": 57.544,
+   "end": 65.872,
+   "letters": {
+    "a": 44.69,
+    "b": 46.89,
+    "c": 48.4,
+    "d": 51.66
+   },
+   "segs": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "d": [
+    4.68,
+    8.832,
+    2.256,
+    7.128
+   ]
+  },
+  {
+   "n": 3,
+   "q": {
+    "topic": "POISON SWALLOWED",
+    "img": "q3_poison.jpg",
+    "alt": "Colorful cleaning product bottles",
+    "correct": "a",
+    "ans": "A &mdash; Call Poison Control",
+    "why": "Never induce vomiting \u2014 it burns twice. Call first, follow instructions."
+   },
+   "qStart": 65.872,
+   "tQ": 66.772,
+   "tO": 73.104,
+   "tC": 80.968,
+   "drain": 4.0,
+   "reveal": 84.86800000000001,
+   "end": 92.644,
+   "letters": {
+    "a": 73.24,
+    "b": 75.8,
+    "c": 77.77,
+    "d": 78.72
+   },
+   "segs": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "d": [
+    5.832,
+    7.464,
+    2.4,
+    6.576
+   ]
+  },
+  {
+   "n": 4,
+   "q": {
+    "topic": "ABOUT TO FAINT",
+    "img": "q4_faint.jpg",
+    "alt": "Woman looking dizzy and unwell",
+    "correct": "d",
+    "ans": "D &mdash; Legs up, head down",
+    "why": "Legs up sends blood back to the brain. Falling is the real danger."
+   },
+   "qStart": 92.644,
+   "tQ": 93.54400000000001,
+   "tO": 98.89200000000001,
+   "tC": 108.46000000000001,
+   "drain": 3.928,
+   "reveal": 112.28800000000001,
+   "end": 118.96000000000001,
+   "letters": {
+    "a": 99.02,
+    "b": 101.29,
+    "c": 103.43,
+    "d": 105.34
+   },
+   "segs": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "d": [
+    4.848,
+    9.168,
+    2.328,
+    5.472
+   ]
+  }
+ ],
+ "score_start": 118.96000000000001,
+ "t18": 119.26,
+ "score_end": 126.932,
+ "outro_start": 126.932,
+ "t19": 127.232
+}
