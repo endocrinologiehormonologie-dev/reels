@@ -1,0 +1,184 @@
+{
+ "t1": 0.4,
+ "hook_end": 14.728,
+ "TOTAL": 184.6,
+ "qs": [
+  {
+   "n": 1,
+   "r": {
+    "topic": "DROWNING",
+    "friend": [
+     "he was pulled out of the pool\u2026",
+     "he\u2019s not breathing!! what do i do??"
+    ],
+    "chips": [
+     "Wait for the water to drain out",
+     "911 on speaker + rescue breaths",
+     "Hold him upside down"
+    ],
+    "correct": 1,
+    "your": "911 on speaker + rescue breaths. NOW",
+    "reply": "he\u2019s coughing!! omg omg",
+    "verdict": "THAT SAVED HIM \u2014 AIRWAY + 911"
+   },
+   "qStart": 14.728,
+   "tQ": 15.628,
+   "tO": 24.168,
+   "tC": 36.303999999999995,
+   "drain": 5.248,
+   "reveal": 41.452,
+   "end": 53.332,
+   "chips_t": {
+    "0": 24.73,
+    "1": 28.51,
+    "2": 33.05
+   },
+   "segs": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "d": [
+    8.04,
+    11.736,
+    3.648,
+    10.68
+   ]
+  },
+  {
+   "n": 2,
+   "r": {
+    "topic": "LOW BLOOD SUGAR",
+    "friend": [
+     "i feel so shaky and sweaty\u2026",
+     "i\u2019m diabetic and i can\u2019t think straight"
+    ],
+    "chips": [
+     "Juice or regular soda, NOW",
+     "Take your insulin now",
+     "Sleep it off, you\u2019re fine"
+    ],
+    "correct": 0,
+    "your": "Juice or soda. NOW. Sit down first",
+    "reply": "ok\u2026 juice\u2026 already thinking clearer",
+    "verdict": "FAST SUGAR SAVES \u2014 NEVER INSULIN HERE"
+   },
+   "qStart": 53.332,
+   "tQ": 54.232,
+   "tO": 63.012,
+   "tC": 73.084,
+   "drain": 5.248,
+   "reveal": 78.232,
+   "end": 89.464,
+   "chips_t": {
+    "0": 63.59,
+    "1": 67.26,
+    "2": 70.24
+   },
+   "segs": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "d": [
+    8.28,
+    9.672,
+    3.648,
+    10.032
+   ]
+  },
+  {
+   "n": 3,
+   "r": {
+    "topic": "HYPOTHERMIA",
+    "friend": [
+     "fell through the ice\u2026 i made it out",
+     "soaked and shivering SO hard"
+    ],
+    "chips": [
+     "Dry clothes + blanket, core first",
+     "Rub arms and legs hard",
+     "Hot coffee right away"
+    ],
+    "correct": 0,
+    "your": "Dry layer + blanket. Core first. No rubbing",
+    "reply": "warming up\u2026 shaking less",
+    "verdict": "WARM THE CORE \u2014 NEVER RUB LIMBS"
+   },
+   "qStart": 89.464,
+   "tQ": 90.364,
+   "tO": 98.64,
+   "tC": 110.34400000000001,
+   "drain": 5.248,
+   "reveal": 115.492,
+   "end": 127.66000000000001,
+   "chips_t": {
+    "0": 99.21,
+    "1": 103.44,
+    "2": 107.49
+   },
+   "segs": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "d": [
+    7.776,
+    11.304,
+    3.648,
+    10.968
+   ]
+  },
+  {
+   "n": 4,
+   "r": {
+    "topic": "ANAPHYLAXIS",
+    "friend": [
+     "my throat is TIGHTENING\u2026",
+     "ate something with nuts. hives spreading"
+    ],
+    "chips": [
+     "Antihistamine pill and wait",
+     "Sip cold water slowly",
+     "EpiPen outer thigh + 911"
+    ],
+    "correct": 2,
+    "your": "EpiPen. Outer thigh. Then 911. GO",
+    "reply": "done\u2026 throat is opening up",
+    "verdict": "EPINEPHRINE FIRST \u2014 ALWAYS, THEN 911"
+   },
+   "qStart": 127.66000000000001,
+   "tQ": 128.56,
+   "tO": 136.86,
+   "tC": 148.06000000000003,
+   "drain": 5.248,
+   "reveal": 153.20800000000003,
+   "end": 166.48000000000002,
+   "chips_t": {
+    "0": 137.41,
+    "1": 140.65,
+    "2": 143.81
+   },
+   "segs": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "d": [
+    7.8,
+    10.8,
+    3.648,
+    12.072
+   ]
+  }
+ ],
+ "score_start": 166.48000000000002,
+ "t18": 166.78000000000003,
+ "score_end": 176.68400000000003,
+ "outro_start": 176.68400000000003,
+ "t19": 176.98400000000004
+}
