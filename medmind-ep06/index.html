@@ -301,7 +301,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);
 </div>
 <audio id="voiceover" src="assets/voiceover.mp3" preload="auto"></audio>
 <script>
-const SCHED = {"t1": 0.4, "hook": {"t1": 0.4, "end": 8.92}, "qs": [{"qStart": 8.92, "tQ": 9.82, "tO": 17.472, "tC": 26.2, "drain": 3.952, "reveal": 30.052, "end": 38.476, "letters": {"a": 17.59, "b": 19.0, "c": 21.5, "d": 23.61}, "correct": "b"}, {"qStart": 38.476, "tQ": 39.376, "tO": 44.556, "tC": 53.788, "drain": 3.856, "reveal": 57.544, "end": 65.872, "letters": {"a": 44.69, "b": 46.89, "c": 48.4, "d": 51.66}, "correct": "c"}, {"qStart": 65.872, "tQ": 66.772, "tO": 73.104, "tC": 80.968, "drain": 4.0, "reveal": 84.86800000000001, "end": 92.644, "letters": {"a": 73.24, "b": 75.8, "c": 77.77, "d": 78.72}, "correct": "a"}, {"qStart": 92.644, "tQ": 93.54400000000001, "tO": 98.89200000000001, "tC": 108.46000000000001, "drain": 3.928, "reveal": 112.28800000000001, "end": 118.96000000000001, "letters": {"a": 99.02, "b": 101.29, "c": 103.43, "d": 105.34}, "correct": "d"}], "score": {"start": 118.96000000000001, "t18": 119.26, "end": 126.932}, "outro": {"start": 126.932, "t19": 127.232}, "TOTAL": 133.31, "subs": [[0.4, 7.67], [9.82, 7.5], [17.47, 8.68], [26.25, 2.6], [30.15, 7.62], [39.38, 5.03], [44.56, 9.18], [53.84, 2.51], [57.64, 7.53], [66.77, 6.18], [73.1, 7.81], [81.02, 2.65], [84.97, 6.98], [93.54, 5.2], [98.89, 9.52], [108.51, 2.58], [112.39, 5.87], [119.26, 6.47], [127.23, 5.08]]};
+const SCHED = {"t1": 0.4, "hook": {"t1": 0.4, "end": 11.32}, "qs": [{"qStart": 11.32, "tQ": 12.22, "tO": 21.672, "tC": 31.671999999999997, "drain": 5.032, "reveal": 36.604, "end": 46.468, "letters": {"a": 21.82, "b": 23.54, "c": 26.36, "d": 28.85}, "correct": "b"}, {"qStart": 46.468, "tQ": 47.368, "tO": 53.748000000000005, "tC": 63.868, "drain": 5.032, "reveal": 68.8, "end": 77.296, "letters": {"a": 53.89, "b": 56.22, "c": 57.98, "d": 61.44}, "correct": "c"}, {"qStart": 77.296, "tQ": 78.19600000000001, "tO": 85.632, "tC": 95.05600000000001, "drain": 5.032, "reveal": 99.98800000000001, "end": 109.20400000000002, "letters": {"a": 85.78, "b": 88.62, "c": 90.74, "d": 92.41}, "correct": "a"}, {"qStart": 109.20400000000002, "tQ": 110.10400000000003, "tO": 117.27600000000002, "tC": 127.34800000000003, "drain": 5.032, "reveal": 132.28000000000003, "end": 139.81600000000003, "letters": {"a": 117.42, "b": 119.57, "c": 121.68, "d": 123.83}, "correct": "d"}], "score": {"start": 139.81600000000003, "t18": 140.11600000000004, "end": 149.20400000000004}, "outro": {"start": 149.20400000000004, "t19": 149.50400000000005}, "TOTAL": 157.12, "subs": [[0.4, 10.07], [12.22, 9.3], [21.67, 9.95], [31.72, 3.68], [36.7, 9.06], [47.37, 6.23], [53.75, 10.07], [63.92, 3.68], [68.9, 7.7], [78.2, 7.29], [85.63, 9.37], [95.11, 3.68], [100.09, 8.42], [110.1, 7.02], [117.28, 10.02], [127.4, 3.68], [132.38, 6.74], [140.12, 7.89], [149.5, 6.62]]};
 const tl = gsap.timeline({paused:true});
 if (window.__registerTimeline) window.__registerTimeline(tl);
 
@@ -344,15 +344,32 @@ function noise(dur,vol,fc=900){
   const flt=actx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=fc;
   src.connect(flt); flt.connect(actx.destination); src.start();
 }
+function kick(){
+  if(!actx) return;
+  const dur=0.38, N=Math.floor(dur*actx.sampleRate), buf=actx.createBuffer(1,N,actx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<N;i++){
+    const t=i/actx.sampleRate, f=110*Math.exp(-9*t)+42;
+    d[i]=Math.sin(2*Math.PI*f*t)*Math.exp(-7*t)*0.85;
+  }
+  const src=actx.createBufferSource();src.buffer=buf;src.connect(actx.destination);src.start();
+}
+function arp(notes,step,long=false){
+  if(!actx) return;
+  notes.forEach((f,k)=>setTimeout(()=>{
+    tone(f,long?0.5:0.35,long?0.2:0.16,'sine');
+    tone(f*2,long?0.4:0.28,0.05,'sine');
+  },k*step*1000));
+}
 const sfx = {
-  whoosh:()=>noise(0.45,0.28,700),
-  slam:()=>{tone(150,0.16,0.5,'tri',-60);noise(0.08,0.2,300);},
-  tick:()=>tone(1250,0.05,0.16,'square'),
-  alarm:()=>{tone(660,0.22,0.34,'square');tone(660,0.22,0.34,'square');tone(520,0.3,0.3,'square');},
-  stamp:()=>{tone(90,0.22,0.7,'sine',-30);noise(0.1,0.3,240);},
-  pop:()=>{tone(520,0.1,0.24,'sine',300);noise(0.06,0.14,1200);},
-  chime:()=>{tone(660,0.4,0.3);tone(880,0.45,0.24);tone(1320,0.5,0.16);},
-  final:()=>{tone(740,0.5,0.3);tone(990,0.55,0.22);tone(1320,0.6,0.16);}
+  whoosh:()=>noise(0.4,0.2,600),
+  slam:()=>kick(),
+  tick:()=>{noise(0.02,0.1,6000);tone(1800,0.05,0.09,'sine');},
+  alarm:()=>{tone(740,0.16,0.28,'square');tone(740,0.16,0.28,'square');tone(494,0.24,0.24,'square');},
+  stamp:()=>{kick();tone(58,0.45,0.5,'sine',-24);},
+  riser:()=>tone(280,0.9,0.09,'tri',900),
+  pop:()=>tone(380,0.09,0.18,'sine',520),
+  chime:()=>arp([523.25,659.25,783.99,1046.5],0.06),
+  final:()=>arp([392,493.88,587.33,783.99],0.09,true)
 };
 function at(name,t){ tl.call(()=>{ if(actx) sfx[name](); }, null, t); }
 
@@ -420,6 +437,7 @@ SCHED.qs.forEach((q,qi)=>{
   tl.fromTo(s+' .flash',{opacity:0},{opacity:0.9,duration:0.09,ease:'power1.in'},rT);
   tl.to(s+' .flash',{opacity:0,duration:0.22},rT+0.09);
   tl.fromTo(s+' .stamp',{scale:2.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.4,ease:'back.out(2.2)'},rT+0.05);
+  at('riser',rT-0.95);
   at('stamp',rT+0.05);
   tl.fromTo(s+' .ansbar',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45,ease:'power3.out'},rT+0.25);
   tl.to(s+' .opt.'+q.correct,{backgroundColor:'#1E8E5A',borderColor:'#1E8E5A',duration:0.3},rT+0.1);
@@ -441,7 +459,7 @@ tl.fromTo('#scene-score h1',{scale:0.4,autoAlpha:0},{scale:1,autoAlpha:1,duratio
 tl.fromTo('#scene-score .score-sub',{y:50,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45},SC.t18+0.35);
 tl.fromTo('#scene-score .score-card',{y:120,autoAlpha:0,rotation:0},{y:0,autoAlpha:1,duration:0.55,ease:'back.out(1.6)',stagger:0.18},SC.t18+0.6);
 tl.fromTo('#scene-score .score-cta',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(1.8)'},SC.t18+1.4);
-at('stamp',SC.t18+0.6); at('pop',SC.t18+0.78); at('pop',SC.t18+0.96); at('final',SC.t18+1.4);
+at('stamp',SC.t18+0.6); at('pop',SC.t18+0.78); at('pop',SC.t18+0.96); at('riser',SC.t18+0.5); at('final',SC.t18+1.4);
 
 /* ---------- outro ---------- */
 const OU=SCHED.outro;

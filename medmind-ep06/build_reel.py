@@ -257,15 +257,32 @@ function noise(dur,vol,fc=900){
   const flt=actx.createBiquadFilter(); flt.type='lowpass'; flt.frequency.value=fc;
   src.connect(flt); flt.connect(actx.destination); src.start();
 }
+function kick(){
+  if(!actx) return;
+  const dur=0.38, N=Math.floor(dur*actx.sampleRate), buf=actx.createBuffer(1,N,actx.sampleRate), d=buf.getChannelData(0);
+  for(let i=0;i<N;i++){
+    const t=i/actx.sampleRate, f=110*Math.exp(-9*t)+42;
+    d[i]=Math.sin(2*Math.PI*f*t)*Math.exp(-7*t)*0.85;
+  }
+  const src=actx.createBufferSource();src.buffer=buf;src.connect(actx.destination);src.start();
+}
+function arp(notes,step,long=false){
+  if(!actx) return;
+  notes.forEach((f,k)=>setTimeout(()=>{
+    tone(f,long?0.5:0.35,long?0.2:0.16,'sine');
+    tone(f*2,long?0.4:0.28,0.05,'sine');
+  },k*step*1000));
+}
 const sfx = {
-  whoosh:()=>noise(0.45,0.28,700),
-  slam:()=>{tone(150,0.16,0.5,'tri',-60);noise(0.08,0.2,300);},
-  tick:()=>tone(1250,0.05,0.16,'square'),
-  alarm:()=>{tone(660,0.22,0.34,'square');tone(660,0.22,0.34,'square');tone(520,0.3,0.3,'square');},
-  stamp:()=>{tone(90,0.22,0.7,'sine',-30);noise(0.1,0.3,240);},
-  pop:()=>{tone(520,0.1,0.24,'sine',300);noise(0.06,0.14,1200);},
-  chime:()=>{tone(660,0.4,0.3);tone(880,0.45,0.24);tone(1320,0.5,0.16);},
-  final:()=>{tone(740,0.5,0.3);tone(990,0.55,0.22);tone(1320,0.6,0.16);}
+  whoosh:()=>noise(0.4,0.2,600),
+  slam:()=>kick(),
+  tick:()=>{noise(0.02,0.1,6000);tone(1800,0.05,0.09,'sine');},
+  alarm:()=>{tone(740,0.16,0.28,'square');tone(740,0.16,0.28,'square');tone(494,0.24,0.24,'square');},
+  stamp:()=>{kick();tone(58,0.45,0.5,'sine',-24);},
+  riser:()=>tone(280,0.9,0.09,'tri',900),
+  pop:()=>tone(380,0.09,0.18,'sine',520),
+  chime:()=>arp([523.25,659.25,783.99,1046.5],0.06),
+  final:()=>arp([392,493.88,587.33,783.99],0.09,true)
 };
 function at(name,t){ tl.call(()=>{ if(actx) sfx[name](); }, null, t); }
 
@@ -333,6 +350,7 @@ SCHED.qs.forEach((q,qi)=>{
   tl.fromTo(s+' .flash',{opacity:0},{opacity:0.9,duration:0.09,ease:'power1.in'},rT);
   tl.to(s+' .flash',{opacity:0,duration:0.22},rT+0.09);
   tl.fromTo(s+' .stamp',{scale:2.6,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.4,ease:'back.out(2.2)'},rT+0.05);
+  at('riser',rT-0.95);
   at('stamp',rT+0.05);
   tl.fromTo(s+' .ansbar',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45,ease:'power3.out'},rT+0.25);
   tl.to(s+' .opt.'+q.correct,{backgroundColor:'#1E8E5A',borderColor:'#1E8E5A',duration:0.3},rT+0.1);
@@ -354,7 +372,7 @@ tl.fromTo('#scene-score h1',{scale:0.4,autoAlpha:0},{scale:1,autoAlpha:1,duratio
 tl.fromTo('#scene-score .score-sub',{y:50,autoAlpha:0},{y:0,autoAlpha:1,duration:0.45},SC.t18+0.35);
 tl.fromTo('#scene-score .score-card',{y:120,autoAlpha:0,rotation:0},{y:0,autoAlpha:1,duration:0.55,ease:'back.out(1.6)',stagger:0.18},SC.t18+0.6);
 tl.fromTo('#scene-score .score-cta',{scale:0.5,autoAlpha:0},{scale:1,autoAlpha:1,duration:0.5,ease:'back.out(1.8)'},SC.t18+1.4);
-at('stamp',SC.t18+0.6); at('pop',SC.t18+0.78); at('pop',SC.t18+0.96); at('final',SC.t18+1.4);
+at('stamp',SC.t18+0.6); at('pop',SC.t18+0.78); at('pop',SC.t18+0.96); at('riser',SC.t18+0.5); at('final',SC.t18+1.4);
 
 /* ---------- outro ---------- */
 const OU=SCHED.outro;

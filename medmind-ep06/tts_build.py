@@ -4,9 +4,9 @@ import asyncio, json, os
 import numpy as np, soundfile as sf
 import edge_tts
 
-VOICE = "en-US-AvaMultilingualNeural"   # female, US, expressive/high energy
-RATE = "+10%"
-PITCH = "+2Hz"
+VOICE = "en-US-AriaNeural"   # female, US, expressive/lively, "surprised" inflection
+RATE = "+8%"
+PITCH = "+4Hz"
 SR = 44100
 
 SEGMENTS = {

@@ -4,7 +4,7 @@ import os, sys, time
 from playwright.sync_api import sync_playwright
 
 FPS = 30
-TOTAL = 133.31
+TOTAL = 157.12
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/workspace/render_frames"
 os.makedirs(OUT, exist_ok=True)
 N = int(TOTAL * FPS) + 1
